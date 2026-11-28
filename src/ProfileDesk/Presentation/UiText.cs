@@ -5,6 +5,8 @@ namespace ProfileDesk.Presentation;
 public sealed class UiText(UiLanguage language)
 {
     public UiLanguage Language { get; } = language;
+    public bool IsEnglish => Language == UiLanguage.English;
+    public bool IsRussian => Language == UiLanguage.Russian;
 
     public string Profile => Choose("Profile", "Профиль");
     public string About => Choose("About", "О разработчике");

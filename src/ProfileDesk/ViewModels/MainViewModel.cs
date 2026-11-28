@@ -1,5 +1,4 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using ProfileDesk.Presentation;
 
 namespace ProfileDesk.ViewModels;
@@ -24,9 +23,4 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private NavigationItem selectedSection;
 
-    [RelayCommand]
-    private void UseEnglish() => Preferences.SetLanguage(UiLanguage.English);
-
-    [RelayCommand]
-    private void UseRussian() => Preferences.SetLanguage(UiLanguage.Russian);
 }

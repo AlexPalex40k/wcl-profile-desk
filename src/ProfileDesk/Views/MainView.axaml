@@ -34,15 +34,17 @@
                         AutomationProperties.Name="{Binding Preferences.Text.Appearance}" />
           <StackPanel Orientation="Horizontal" Spacing="4"
                       AutomationProperties.Name="{Binding Preferences.Text.LanguageLabel}">
-            <Button Content="EN" Command="{Binding UseEnglishCommand}" AutomationProperties.Name="English" />
-            <Button Content="RU" Command="{Binding UseRussianCommand}" AutomationProperties.Name="Русский" />
+            <Button Content="EN" Command="{Binding Preferences.UseEnglishCommand}"
+                    Classes.accent="{Binding Preferences.Text.IsEnglish}" AutomationProperties.Name="English" />
+            <Button Content="RU" Command="{Binding Preferences.UseRussianCommand}"
+                    Classes.accent="{Binding Preferences.Text.IsRussian}" AutomationProperties.Name="Русский" />
           </StackPanel>
         </StackPanel>
       </Grid>
     </Border>
 
     <Grid Grid.Row="1" ColumnDefinitions="176,*,280" ColumnSpacing="18" Margin="24">
-      <ListBox ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection}"
+      <ListBox Classes="sectionNav" ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection}"
                Background="Transparent" Padding="0" VerticalAlignment="Top">
         <ListBox.ItemTemplate>
           <DataTemplate x:DataType="vm:NavigationItem">
@@ -51,7 +53,7 @@
         </ListBox.ItemTemplate>
       </ListBox>
       <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Disabled">
-        <ContentControl Content="{Binding SelectedSection.Page}" HorizontalContentAlignment="Stretch" />
+        <ContentControl Content="{Binding SelectedSection.Page}" HorizontalContentAlignment="Stretch" VerticalAlignment="Top" />
       </ScrollViewer>
       <ScrollViewer Grid.Column="2" HorizontalScrollBarVisibility="Disabled">
         <ContentControl Content="{Binding Auth}" ContentTemplate="{StaticResource AuthPanel}"

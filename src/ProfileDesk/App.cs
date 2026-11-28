@@ -46,7 +46,7 @@ public sealed partial class App : Application
 
     private static HttpClient CreateAuthHttpClient()
     {
-        var client = new HttpClient
+        var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })
         {
             BaseAddress = new Uri("https://fakeapifordevs.vercel.app/"),
             Timeout = TimeSpan.FromSeconds(15)

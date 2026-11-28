@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace ProfileDesk.Presentation;
 
@@ -10,6 +11,12 @@ public sealed partial class UiPreferences : ObservableObject
     private bool isDark;
 
     public UiText Text { get; private set; } = new(UiLanguage.English);
+
+    [RelayCommand]
+    private void UseEnglish() => SetLanguage(UiLanguage.English);
+
+    [RelayCommand]
+    private void UseRussian() => SetLanguage(UiLanguage.Russian);
 
     public void SetLanguage(UiLanguage language)
     {
