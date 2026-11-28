@@ -127,7 +127,7 @@ public sealed class AuthServiceTests
         };
 
     /// <summary>Records authentication requests and provides configurable responses for workflow tests.</summary>
-    private sealed class FakeApi : IAuthApi
+    private sealed class FakeApi : IAuthApiClient
     {
         public List<string> Calls { get; } = [];
         public bool FailProfile { get; init; }

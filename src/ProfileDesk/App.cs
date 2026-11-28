@@ -21,30 +21,36 @@ public sealed partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            var services = new ServiceCollection()
-                .AddSingleton(new UiPreferences { IsDark = ActualThemeVariant == ThemeVariant.Dark })
-                .AddSingleton(_ => CreateAuthHttpClient())
-                .AddSingleton<IAuthApiClient, AuthApiClient>()
-                .AddSingleton<AuthSession>()
-                .AddSingleton<AuthService>()
-                .AddSingleton<AvatarLoader>()
-                .AddSingleton<IRegistrationDialog>(provider => new RegistrationDialog(
-                    () => desktop.MainWindow ?? throw new InvalidOperationException("The main window is not ready."),
-                    () => ActivatorUtilities.CreateInstance<RegistrationViewModel>(provider)))
-                .AddSingleton<AuthViewModel>()
-                .AddSingleton<ProfileViewModel>()
-                .AddSingleton<AboutViewModel>()
-                .AddSingleton<MainViewModel>()
-                .BuildServiceProvider();
-
-            var window = (Window)AvaloniaXamlLoader.Load(
-                new Uri("avares://ProfileDesk/Views/MainView.axaml"));
-            window.DataContext = services.GetRequiredService<MainViewModel>();
+            var (window, services) = CreateMainWindow(CreateAuthHttpClient);
             desktop.MainWindow = window;
             desktop.Exit += (_, _) => services.Dispose();
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    /// <summary>Builds the main window and its services using the supplied authentication transport.</summary>
+    internal (Window Window, ServiceProvider Services) CreateMainWindow(Func<HttpClient> createAuthHttpClient)
+    {
+        var window = (Window)AvaloniaXamlLoader.Load(new Uri("avares://ProfileDesk/Views/MainView.axaml"));
+        var services = new ServiceCollection()
+            .AddSingleton(new UiPreferences { IsDark = ActualThemeVariant == ThemeVariant.Dark })
+            .AddSingleton(_ => createAuthHttpClient())
+            .AddSingleton<IAuthApiClient, AuthApiClient>()
+            .AddSingleton<AuthSession>()
+            .AddSingleton<AuthService>()
+            .AddSingleton<AvatarLoader>()
+            .AddSingleton<IRegistrationDialog>(provider => new RegistrationDialog(
+                () => window,
+                () => ActivatorUtilities.CreateInstance<RegistrationViewModel>(provider)))
+            .AddSingleton<AuthViewModel>()
+            .AddSingleton<ProfileViewModel>()
+            .AddSingleton<AboutViewModel>()
+            .AddSingleton<MainViewModel>()
+            .BuildServiceProvider();
+
+        window.DataContext = services.GetRequiredService<MainViewModel>();
+        return (window, services);
     }
 
     private static HttpClient CreateAuthHttpClient()

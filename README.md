@@ -45,5 +45,8 @@ If you have a valid sandbox key, you can pass it through `PROFILE_DESK_DEMO_KEY`
 | CommunityToolkit.Mvvm | Observable properties and relay commands |
 | Microsoft.Extensions.DependencyInjection | Constructor injection and lifetime management |
 | Microsoft.NET.Test.Sdk, xunit, xunit.runner.visualstudio | Test discovery, assertions, and execution via `dotnet test` |
+| Avalonia.Headless.XUnit | Runs the compiled views and simulates user input without a desktop session |
 
 The tests cover navigation and translation, HTTP request shapes and error handling, session transitions, and the registration retry. The suite uses a stub HTTP transport and does not require a sandbox key or network service.
+
+A headless UI test clicks through registration, checks the profile after automatic sign-in, and signs out to the guest screen.
