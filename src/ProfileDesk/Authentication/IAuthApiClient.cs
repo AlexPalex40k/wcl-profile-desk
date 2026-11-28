@@ -1,7 +1,7 @@
 namespace ProfileDesk.Authentication;
 
 /// <summary>Defines the requests the application makes to the authentication API.</summary>
-public interface IAuthApi
+public interface IAuthApiClient
 {
     /// <summary>Creates an account from an email address, name, and password.</summary>
     Task RegisterAsync(string email, string name, string password, CancellationToken cancellationToken);

@@ -1,7 +1,7 @@
 namespace ProfileDesk.Authentication;
 
 /// <summary>Coordinates the authentication API and local session state for the application.</summary>
-public sealed class AuthService(IAuthApi api, AuthSession session)
+public sealed class AuthService(IAuthApiClient api, AuthSession session)
 {
     /// <summary>Creates an account through the API without changing the current session.</summary>
     public Task RegisterAsync(string email, string name, string password, CancellationToken cancellationToken) =>

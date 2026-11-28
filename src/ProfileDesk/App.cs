@@ -24,7 +24,7 @@ public sealed partial class App : Application
             var services = new ServiceCollection()
                 .AddSingleton(new UiPreferences { IsDark = ActualThemeVariant == ThemeVariant.Dark })
                 .AddSingleton(_ => CreateAuthHttpClient())
-                .AddSingleton<IAuthApi, AuthApiClient>()
+                .AddSingleton<IAuthApiClient, AuthApiClient>()
                 .AddSingleton<AuthSession>()
                 .AddSingleton<AuthService>()
                 .AddSingleton<AvatarLoader>()

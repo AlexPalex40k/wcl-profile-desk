@@ -6,7 +6,7 @@ using System.Text.Json;
 namespace ProfileDesk.Authentication;
 
 /// <summary>Implements the authentication API over HTTP and maps transport and response failures to application errors.</summary>
-public sealed class AuthApiClient(HttpClient http) : IAuthApi
+public sealed class AuthApiClient(HttpClient http) : IAuthApiClient
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
     {
