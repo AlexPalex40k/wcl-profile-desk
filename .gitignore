@@ -5,3 +5,9 @@
 *.scm~
 *.scm#*
 .#*.scm
+
+bin/
+obj/
+.vs/
+TestResults/
+*.user

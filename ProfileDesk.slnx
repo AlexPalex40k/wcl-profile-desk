@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/ProfileDesk/ProfileDesk.csproj" />
+  <Project Path="tests/ProfileDesk.Tests/ProfileDesk.Tests.csproj" />
+</Solution>
