@@ -24,6 +24,8 @@ public sealed partial class App : Application
                 .AddSingleton<IAuthApi, AuthApiClient>()
                 .AddSingleton<AuthSession>()
                 .AddSingleton<AuthService>()
+                .AddSingleton<AvatarLoader>()
+                .AddSingleton<AuthViewModel>()
                 .AddSingleton<ProfileViewModel>()
                 .AddSingleton<AboutViewModel>()
                 .AddSingleton<MainViewModel>()

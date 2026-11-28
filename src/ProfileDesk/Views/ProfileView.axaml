@@ -3,9 +3,37 @@
                     xmlns:vm="using:ProfileDesk.ViewModels">
   <DataTemplate x:Key="ProfilePage" x:DataType="vm:ProfileViewModel">
     <Border Classes="card">
-      <StackPanel Spacing="10">
-        <TextBlock Classes="heading" Text="{Binding Preferences.Text.Welcome}" />
-        <TextBlock Classes="muted" Text="{Binding Preferences.Text.ProfilePrompt}" />
+      <StackPanel Spacing="18">
+        <StackPanel Spacing="9" IsVisible="{Binding !Session.IsAuthenticated}">
+          <TextBlock Classes="heading" Text="{Binding Preferences.Text.Welcome}" />
+          <TextBlock Classes="muted" Text="{Binding Preferences.Text.ProfilePrompt}" />
+        </StackPanel>
+        <StackPanel Spacing="16" IsVisible="{Binding Session.IsAuthenticated}">
+          <StackPanel Orientation="Horizontal" Spacing="14">
+            <Panel Width="58" Height="58">
+              <Border Background="{DynamicResource DeskAccentSurface}" CornerRadius="29">
+                <Path Data="M6,8 A4,4 0 1 1 14,8 A4,4 0 1 1 6,8 M3,19 C3,12 17,12 17,19"
+                      Width="27" Height="27" Stretch="Uniform" StrokeThickness="1.65"
+                      Stroke="{DynamicResource DeskAccentInk}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <Ellipse><Ellipse.Fill><ImageBrush Source="{Binding Avatar}" Stretch="UniformToFill" /></Ellipse.Fill></Ellipse>
+            </Panel>
+            <TextBlock Classes="heading" Text="{Binding Session.User.Name}" VerticalAlignment="Center" />
+          </StackPanel>
+          <Border Padding="12" CornerRadius="6" Background="{DynamicResource DeskAccentSurface}"
+                  IsVisible="{Binding Session.IsDemoProfile}">
+            <TextBlock TextWrapping="Wrap" Text="{Binding Preferences.Text.SharedDemoProfile}"
+                       Foreground="{DynamicResource DeskAccentInk}" />
+          </Border>
+          <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*" RowSpacing="10" ColumnSpacing="16">
+            <TextBlock Classes="muted" Text="ID" />
+            <SelectableTextBlock Grid.Column="1" Text="{Binding Session.User.Id}" TextWrapping="Wrap" />
+            <TextBlock Grid.Row="1" Classes="muted" Text="{Binding Preferences.Text.Email}" />
+            <SelectableTextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Session.User.Email}" TextWrapping="Wrap" />
+            <TextBlock Grid.Row="2" Classes="muted" Text="{Binding Preferences.Text.Role}" />
+            <SelectableTextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Session.User.Role}" TextWrapping="Wrap" />
+          </Grid>
+        </StackPanel>
       </StackPanel>
     </Border>
   </DataTemplate>

@@ -1,0 +1,35 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="using:ProfileDesk.ViewModels">
+  <DataTemplate x:Key="AuthPanel" x:DataType="vm:AuthViewModel">
+    <Border Classes="card">
+      <StackPanel Spacing="16">
+        <TextBlock Text="{Binding Preferences.Text.Account}" FontSize="19" FontWeight="SemiBold" />
+        <StackPanel Spacing="12" IsVisible="{Binding !Session.IsAuthenticated}" IsEnabled="{Binding !IsBusy}">
+          <StackPanel Spacing="5">
+            <TextBlock Classes="label" Text="{Binding Preferences.Text.Email}" />
+            <TextBox Text="{Binding Email}" AutomationProperties.Name="{Binding Preferences.Text.Email}" />
+          </StackPanel>
+          <StackPanel Spacing="5">
+            <TextBlock Classes="label" Text="{Binding Preferences.Text.Password}" />
+            <TextBox Text="{Binding Password}" PasswordChar="●"
+                     AutomationProperties.Name="{Binding Preferences.Text.Password}" />
+          </StackPanel>
+          <Button Classes="accent" Content="{Binding Preferences.Text.SignIn}" Command="{Binding SignInCommand}" IsDefault="True"
+                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+        </StackPanel>
+        <StackPanel Spacing="12" IsVisible="{Binding Session.IsAuthenticated}" IsEnabled="{Binding !IsBusy}">
+          <TextBlock Classes="muted" Text="{Binding Preferences.Text.SignedIn}" />
+          <Button Content="{Binding Preferences.Text.SignOut}" Command="{Binding SignOutCommand}"
+                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+        </StackPanel>
+        <StackPanel Spacing="6" IsVisible="{Binding IsBusy}">
+          <ProgressBar IsIndeterminate="True" AutomationProperties.Name="{Binding Preferences.Text.Working}" />
+          <TextBlock Classes="muted" Text="{Binding Preferences.Text.Working}" />
+        </StackPanel>
+        <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}"
+                   AutomationProperties.LiveSetting="Polite" />
+      </StackPanel>
+    </Border>
+  </DataTemplate>
+</ResourceDictionary>

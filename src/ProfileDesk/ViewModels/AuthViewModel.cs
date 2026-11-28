@@ -1,0 +1,64 @@
+using CommunityToolkit.Mvvm.Input;
+using ProfileDesk.Authentication;
+using ProfileDesk.Presentation;
+
+namespace ProfileDesk.ViewModels;
+
+public sealed partial class AuthViewModel(UiPreferences preferences, AuthService auth, AuthSession session)
+    : AuthFormViewModel(preferences)
+{
+    public AuthSession Session { get; } = session;
+
+    [RelayCommand]
+    private async Task SignInAsync(CancellationToken cancellationToken)
+    {
+        if (IsBusy || Session.IsAuthenticated)
+            return;
+
+        ShowError(null);
+        if (!TryGetEmail(out var address))
+            return;
+        if (string.IsNullOrEmpty(Password))
+        {
+            ShowError(text => text.PasswordRequired);
+            return;
+        }
+
+        IsBusy = true;
+        try
+        {
+            await auth.SignInAsync(address, Password, cancellationToken);
+            Password = string.Empty;
+        }
+        catch (AuthException exception)
+        {
+            ShowFailure(exception.Failure);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    [RelayCommand]
+    private async Task SignOutAsync(CancellationToken cancellationToken)
+    {
+        if (IsBusy || !Session.IsAuthenticated)
+            return;
+
+        ShowError(null);
+        IsBusy = true;
+        try
+        {
+            await auth.SignOutAsync(cancellationToken);
+        }
+        catch (AuthException)
+        {
+            ShowError(text => text.LogoutNotRevoked);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+}

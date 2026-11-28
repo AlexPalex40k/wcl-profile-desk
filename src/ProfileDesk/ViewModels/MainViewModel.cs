@@ -6,9 +6,10 @@ namespace ProfileDesk.ViewModels;
 
 public sealed partial class MainViewModel : ObservableObject
 {
-    public MainViewModel(UiPreferences preferences, ProfileViewModel profile, AboutViewModel about)
+    public MainViewModel(UiPreferences preferences, ProfileViewModel profile, AboutViewModel about, AuthViewModel auth)
     {
         Preferences = preferences;
+        Auth = auth;
         Sections = [
             new(preferences, text => text.Profile, profile),
             new(preferences, text => text.About, about)
@@ -17,6 +18,7 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     public UiPreferences Preferences { get; }
+    public AuthViewModel Auth { get; }
     public IReadOnlyList<NavigationItem> Sections { get; }
 
     [ObservableProperty]

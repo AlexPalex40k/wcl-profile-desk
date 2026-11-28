@@ -29,6 +29,7 @@
       <ResourceDictionary.MergedDictionaries>
         <ResourceInclude Source="avares://ProfileDesk/Views/ProfileView.axaml" />
         <ResourceInclude Source="avares://ProfileDesk/Views/AboutView.axaml" />
+        <ResourceInclude Source="avares://ProfileDesk/Views/AuthView.axaml" />
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Application.Resources>

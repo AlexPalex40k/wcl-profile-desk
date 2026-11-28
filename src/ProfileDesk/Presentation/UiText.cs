@@ -1,3 +1,5 @@
+using ProfileDesk.Authentication;
+
 namespace ProfileDesk.Presentation;
 
 public sealed class UiText(UiLanguage language)
@@ -11,6 +13,22 @@ public sealed class UiText(UiLanguage language)
     public string Welcome => Choose("Your account profile", "Профиль вашего аккаунта");
     public string ProfilePrompt => Choose("Sign in or create an account to see your profile.", "Войдите или создайте аккаунт, чтобы увидеть свой профиль.");
     public string Account => Choose("Account", "Аккаунт");
+    public string Email => Choose("Email", "Электронная почта");
+    public string Name => Choose("Name", "Имя");
+    public string Role => Choose("Role", "Роль");
+    public string Password => Choose("Password", "Пароль");
+    public string SignIn => Choose("Sign in", "Войти");
+    public string SignOut => Choose("Sign out", "Выйти");
+    public string SignedIn => Choose("Signed in", "Вход выполнен");
+    public string Working => Choose("Please wait…", "Подождите…");
+    public string InvalidEmail => Choose("Enter a valid email address.", "Укажите корректный адрес электронной почты.");
+    public string PasswordRequired => Choose("Enter your password.", "Введите пароль.");
+    public string LogoutNotRevoked => Choose(
+        "You are signed out on this device. The API could not confirm that the session was revoked.",
+        "На этом устройстве выполнен выход. API не подтвердил завершение сессии.");
+    public string SharedDemoProfile => Choose(
+        "The API returned a shared demo profile. The details below belong to that profile.",
+        "API вернул общий демонстрационный профиль. Ниже показаны его данные.");
     public string DeveloperName => Choose("Alexander Pakhotin", "Александр Пахотин");
     public string Specialization => Choose(".NET Developer", ".NET-разработчик");
     public string ProjectDescription => Choose(
@@ -19,4 +37,16 @@ public sealed class UiText(UiLanguage language)
 
     private string Choose(string english, string russian) =>
         Language == UiLanguage.Russian ? russian : english;
+
+    public string ForFailure(AuthFailure failure) => failure switch
+    {
+        AuthFailure.InvalidInput => Choose("Check the information you entered.", "Проверьте введённые данные."),
+        AuthFailure.Unauthorized => Choose("The API declined authorization.", "API отклонил авторизацию."),
+        AuthFailure.Conflict => Choose("An account with this email already exists.", "Аккаунт с этой почтой уже существует."),
+        AuthFailure.RateLimited => Choose("Too many requests. Try again shortly.", "Слишком много запросов. Попробуйте чуть позже."),
+        AuthFailure.ServiceUnavailable => Choose("The API is temporarily unavailable.", "API временно недоступен."),
+        AuthFailure.Network => Choose("Check your connection and try again.", "Проверьте подключение к сети и повторите попытку."),
+        AuthFailure.Timeout => Choose("The request timed out. Try again.", "Время ожидания запроса истекло. Попробуйте ещё раз."),
+        _ => Choose("The API returned an unexpected response.", "API вернул неожиданный ответ.")
+    };
 }

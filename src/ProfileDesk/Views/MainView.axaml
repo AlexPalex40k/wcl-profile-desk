@@ -53,9 +53,10 @@
       <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Disabled">
         <ContentControl Content="{Binding SelectedSection.Page}" HorizontalContentAlignment="Stretch" />
       </ScrollViewer>
-      <Border Grid.Column="2" Classes="card" VerticalAlignment="Top">
-        <TextBlock Text="{Binding Preferences.Text.Account}" FontSize="19" FontWeight="SemiBold" />
-      </Border>
+      <ScrollViewer Grid.Column="2" HorizontalScrollBarVisibility="Disabled">
+        <ContentControl Content="{Binding Auth}" ContentTemplate="{StaticResource AuthPanel}"
+                        VerticalAlignment="Top" HorizontalContentAlignment="Stretch" />
+      </ScrollViewer>
     </Grid>
   </Grid>
 </Window>

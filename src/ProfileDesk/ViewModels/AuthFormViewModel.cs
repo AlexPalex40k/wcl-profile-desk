@@ -1,0 +1,55 @@
+using System.Net.Mail;
+using CommunityToolkit.Mvvm.ComponentModel;
+using ProfileDesk.Authentication;
+using ProfileDesk.Presentation;
+
+namespace ProfileDesk.ViewModels;
+
+public abstract partial class AuthFormViewModel : ObservableObject, IDisposable
+{
+    private Func<UiText, string>? errorText;
+
+    protected AuthFormViewModel(UiPreferences preferences)
+    {
+        Preferences = preferences;
+        Preferences.PropertyChanged += OnPreferencesChanged;
+    }
+
+    public UiPreferences Preferences { get; }
+    public bool HasError => errorText is not null;
+    public string? Error => errorText?.Invoke(Preferences.Text);
+
+    [ObservableProperty] private string email = string.Empty;
+    [ObservableProperty] private string password = string.Empty;
+    [ObservableProperty] private bool isBusy;
+
+    protected bool TryGetEmail(out string address)
+    {
+        address = Email.Trim();
+        if (address.Length <= 254 && MailAddress.TryCreate(address, out var parsed)
+            && string.Equals(parsed.Address, address, StringComparison.Ordinal))
+        {
+            return true;
+        }
+
+        ShowError(text => text.InvalidEmail);
+        return false;
+    }
+
+    protected void ShowFailure(AuthFailure failure) => ShowError(text => text.ForFailure(failure));
+
+    protected void ShowError(Func<UiText, string>? message)
+    {
+        errorText = message;
+        OnPropertyChanged(nameof(Error));
+        OnPropertyChanged(nameof(HasError));
+    }
+
+    private void OnPreferencesChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs args)
+    {
+        if (args.PropertyName == nameof(UiPreferences.Text))
+            OnPropertyChanged(nameof(Error));
+    }
+
+    public void Dispose() => Preferences.PropertyChanged -= OnPreferencesChanged;
+}

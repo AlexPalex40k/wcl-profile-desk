@@ -1,3 +1,4 @@
+using ProfileDesk.Authentication;
 using ProfileDesk.Presentation;
 using ProfileDesk.ViewModels;
 using Xunit;
@@ -10,9 +11,13 @@ public sealed class NavigationTests
     public void LanguageSwitchUpdatesSectionTitlesWithoutChangingTheSelectedPage()
     {
         var preferences = new UiPreferences();
-        var profile = new ProfileViewModel(preferences);
+        var session = new AuthSession();
+        using var http = new HttpClient();
+        using var avatarLoader = new AvatarLoader();
+        using var profile = new ProfileViewModel(preferences, session, avatarLoader);
         var about = new AboutViewModel(preferences);
-        var main = new MainViewModel(preferences, profile, about);
+        using var auth = new AuthViewModel(preferences, new AuthService(new AuthApiClient(http), session), session);
+        var main = new MainViewModel(preferences, profile, about, auth);
         Assert.Same(profile, main.SelectedSection.Page);
         main.SelectedSection = main.Sections[1];
 
