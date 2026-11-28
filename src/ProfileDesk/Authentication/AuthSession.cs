@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace ProfileDesk.Authentication;
 
+/// <summary>Stores the current session in memory and notifies the interface when the signed-in state changes.</summary>
 public sealed class AuthSession : ObservableObject
 {
     internal AuthTokens? Tokens { get; private set; }

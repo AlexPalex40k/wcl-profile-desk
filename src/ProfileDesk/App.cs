@@ -10,10 +10,13 @@ using ProfileDesk.ViewModels;
 
 namespace ProfileDesk;
 
+/// <summary>Loads shared Avalonia resources and configures the desktop application's dependencies and lifetime.</summary>
 public sealed partial class App : Application
 {
+    /// <summary>Loads the application-wide styles and resources declared in XAML.</summary>
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
+    /// <summary>Creates the service provider and main window for the desktop lifetime.</summary>
     public override void OnFrameworkInitializationCompleted()
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)

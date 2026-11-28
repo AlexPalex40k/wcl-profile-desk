@@ -3,8 +3,10 @@ using ProfileDesk.Presentation;
 
 namespace ProfileDesk.ViewModels;
 
+/// <summary>Holds the main window's navigation, appearance settings, and account panel.</summary>
 public sealed partial class MainViewModel : ObservableObject
 {
+    /// <summary>Creates the navigation sections and selects the profile page by default.</summary>
     public MainViewModel(UiPreferences preferences, ProfileViewModel profile, AboutViewModel about, AuthViewModel auth)
     {
         Preferences = preferences;

@@ -5,10 +5,12 @@ using Xunit;
 
 namespace ProfileDesk.Tests;
 
+/// <summary>Covers session transitions and the registration form's automatic sign-in flow.</summary>
 public sealed class AuthServiceTests
 {
     private static readonly UserProfile DemoUser = new("profile", "demo@example.com", "Demo", "user", null);
 
+    /// <summary>Verifies that sign-in publishes the API profile and marks a profile whose email differs from the login email.</summary>
     [Fact]
     public async Task SignInPublishesTheProfileReturnedByMeAndFlagsTheDemoIdentity()
     {
@@ -24,6 +26,7 @@ public sealed class AuthServiceTests
         Assert.Same(DemoUser, session.User);
     }
 
+    /// <summary>Verifies that a failed current-user request leaves the session signed out.</summary>
     [Fact]
     public async Task FailureToLoadProfileLeavesSessionSignedOut()
     {
@@ -38,6 +41,7 @@ public sealed class AuthServiceTests
         Assert.Null(session.User);
     }
 
+    /// <summary>Verifies that a revocation failure does not restore the cleared local session.</summary>
     [Fact]
     public async Task SignOutClearsLocalStateEvenWhenTheServerCannotRevokeTheSession()
     {
@@ -54,6 +58,7 @@ public sealed class AuthServiceTests
         Assert.Null(session.User);
     }
 
+    /// <summary>Verifies that registration signs in, clears the password field, and requests that the dialog close.</summary>
     [Fact]
     public async Task RegistrationSignsInAndClosesTheDialog()
     {
@@ -71,6 +76,7 @@ public sealed class AuthServiceTests
         Assert.Empty(form.Password);
     }
 
+    /// <summary>Verifies that a sign-in retry after successful registration skips the registration request.</summary>
     [Fact]
     public async Task RetryingAfterFailedAutomaticSignInDoesNotRegisterAgain()
     {
@@ -97,6 +103,7 @@ public sealed class AuthServiceTests
         Assert.True(closed);
     }
 
+    /// <summary>Verifies that an invalid registration password is reported before any API request.</summary>
     [Fact]
     public async Task InvalidRegistrationDoesNotCallTheApi()
     {
@@ -119,6 +126,7 @@ public sealed class AuthServiceTests
             Password = "fake-password"
         };
 
+    /// <summary>Records authentication requests and provides configurable responses for workflow tests.</summary>
     private sealed class FakeApi : IAuthApi
     {
         public List<string> Calls { get; } = [];
@@ -126,12 +134,14 @@ public sealed class AuthServiceTests
         public bool FailLogout { get; init; }
         public bool FailLogin { get; set; }
 
+        /// <summary>Records a successful registration request.</summary>
         public Task RegisterAsync(string email, string name, string password, CancellationToken cancellationToken)
         {
             Calls.Add("register");
             return Task.CompletedTask;
         }
 
+        /// <summary>Records a login request and returns test tokens or the configured login failure.</summary>
         public Task<AuthTokens> LoginAsync(string email, string password, CancellationToken cancellationToken)
         {
             Calls.Add("login");
@@ -140,6 +150,7 @@ public sealed class AuthServiceTests
                 : Task.FromResult(new AuthTokens("access", "refresh"));
         }
 
+        /// <summary>Records a profile request and returns the demo profile or the configured service failure.</summary>
         public Task<UserProfile> GetCurrentUserAsync(string accessToken, CancellationToken cancellationToken)
         {
             Calls.Add("me");
@@ -148,6 +159,7 @@ public sealed class AuthServiceTests
                 : Task.FromResult(DemoUser);
         }
 
+        /// <summary>Records a logout request, checks its refresh token, and applies the configured revocation outcome.</summary>
         public Task LogoutAsync(AuthTokens tokens, CancellationToken cancellationToken)
         {
             Calls.Add("logout");

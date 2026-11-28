@@ -3,8 +3,10 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace ProfileDesk.Presentation;
 
+/// <summary>Identifies the languages available in the application interface.</summary>
 public enum UiLanguage { English, Russian }
 
+/// <summary>Shares the current language and theme settings across windows and views.</summary>
 public sealed partial class UiPreferences : ObservableObject
 {
     [ObservableProperty]
@@ -18,6 +20,7 @@ public sealed partial class UiPreferences : ObservableObject
     [RelayCommand]
     private void UseRussian() => SetLanguage(UiLanguage.Russian);
 
+    /// <summary>Replaces the display strings and notifies bindings when the requested language differs from the current language.</summary>
     public void SetLanguage(UiLanguage language)
     {
         if (Text.Language == language)

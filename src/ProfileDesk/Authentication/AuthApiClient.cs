@@ -5,6 +5,7 @@ using System.Text.Json;
 
 namespace ProfileDesk.Authentication;
 
+/// <summary>Implements the authentication API over HTTP and maps transport and response failures to application errors.</summary>
 public sealed class AuthApiClient(HttpClient http) : IAuthApi
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
@@ -12,6 +13,7 @@ public sealed class AuthApiClient(HttpClient http) : IAuthApi
         PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower
     };
 
+    /// <summary>Posts the registration details and verifies that the response contains an account ID.</summary>
     public async Task RegisterAsync(string email, string name, string password, CancellationToken cancellationToken)
     {
         using var request = Post("register", new { email, name, password });
@@ -20,6 +22,7 @@ public sealed class AuthApiClient(HttpClient http) : IAuthApi
             throw new AuthException(AuthFailure.UnexpectedResponse);
     }
 
+    /// <summary>Posts the credentials and returns the access and refresh tokens required for the session.</summary>
     public async Task<AuthTokens> LoginAsync(string email, string password, CancellationToken cancellationToken)
     {
         using var request = Post("login", new { email, password });
@@ -30,6 +33,7 @@ public sealed class AuthApiClient(HttpClient http) : IAuthApi
         return new AuthTokens(result.AccessToken, result.RefreshToken);
     }
 
+    /// <summary>Loads the current user's profile with a bearer token and validates the required profile fields.</summary>
     public async Task<UserProfile> GetCurrentUserAsync(string accessToken, CancellationToken cancellationToken)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, "api/auth/me");
@@ -46,6 +50,7 @@ public sealed class AuthApiClient(HttpClient http) : IAuthApi
         return new UserProfile(result.Id, result.Email, result.Name, result.Role, avatar);
     }
 
+    /// <summary>Sends the refresh token to the logout endpoint and requires confirmation of revocation.</summary>
     public async Task LogoutAsync(AuthTokens tokens, CancellationToken cancellationToken)
     {
         using var request = Post("logout", new { refreshToken = tokens.RefreshToken });
@@ -94,8 +99,15 @@ public sealed class AuthApiClient(HttpClient http) : IAuthApi
         _ => AuthFailure.UnexpectedResponse
     };
 
+    /// <summary>Contains the account ID needed to verify a registration response.</summary>
     private sealed record RegistrationResponse(string? Id);
+
+    /// <summary>Contains the access and refresh tokens returned by the login endpoint.</summary>
     private sealed record TokenResponse(string? AccessToken, string? RefreshToken);
+
+    /// <summary>Contains the current-user response fields consumed by the profile view.</summary>
     private sealed record ProfileResponse(string? Id, string? Email, string? Name, string? Role, string? Avatar);
+
+    /// <summary>Contains the server's confirmation that a session was revoked.</summary>
     private sealed record LogoutResponse(bool Success);
 }

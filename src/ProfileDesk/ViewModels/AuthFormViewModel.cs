@@ -5,6 +5,7 @@ using ProfileDesk.Presentation;
 
 namespace ProfileDesk.ViewModels;
 
+/// <summary>Shares credential fields, email validation, and localized feedback across authentication forms.</summary>
 public abstract partial class AuthFormViewModel : ObservableObject, IDisposable
 {
     private Func<UiText, string>? errorText;
@@ -51,6 +52,7 @@ public abstract partial class AuthFormViewModel : ObservableObject, IDisposable
             OnPropertyChanged(nameof(Error));
     }
 
+    /// <summary>Stops listening for language changes and clears the form's password field.</summary>
     public void Dispose()
     {
         Preferences.PropertyChanged -= OnPreferencesChanged;

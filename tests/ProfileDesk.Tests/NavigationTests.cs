@@ -5,8 +5,10 @@ using Xunit;
 
 namespace ProfileDesk.Tests;
 
+/// <summary>Covers how the main window's navigation responds to language changes.</summary>
 public sealed class NavigationTests
 {
+    /// <summary>Verifies that the navigation titles translate while the selected page instance is preserved.</summary>
     [Fact]
     public void LanguageSwitchUpdatesSectionTitlesWithoutChangingTheSelectedPage()
     {
@@ -32,8 +34,10 @@ public sealed class NavigationTests
         Assert.Equal("About", main.SelectedSection.Title);
     }
 
+    /// <summary>Rejects unexpected registration requests during navigation-only tests.</summary>
     private sealed class UnusedDialog : IRegistrationDialog
     {
+        /// <summary>Throws if a navigation test inadvertently opens the registration dialog.</summary>
         public Task ShowAsync(string email) => throw new NotSupportedException();
     }
 }

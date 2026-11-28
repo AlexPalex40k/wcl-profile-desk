@@ -6,8 +6,10 @@ using Xunit;
 
 namespace ProfileDesk.Tests;
 
+/// <summary>Verifies the HTTP contract and failure handling of the authentication client.</summary>
 public sealed class AuthApiClientTests
 {
+    /// <summary>Checks authentication request paths, authorization headers, and response field mappings.</summary>
     [Fact]
     public async Task AuthFlowUsesTheApiRequestAndResponseContract()
     {
@@ -50,6 +52,7 @@ public sealed class AuthApiClientTests
         Assert.Equal("https://example.com/avatar.png", profile.Avatar?.AbsoluteUri);
     }
 
+    /// <summary>Checks that representative HTTP errors produce the classifications used by the interface.</summary>
     [Theory]
     [InlineData(HttpStatusCode.Unauthorized, AuthFailure.Unauthorized)]
     [InlineData(HttpStatusCode.TooManyRequests, AuthFailure.RateLimited)]
@@ -66,6 +69,7 @@ public sealed class AuthApiClientTests
         Assert.Equal(expected, failure.Failure);
     }
 
+    /// <summary>Checks that a successful login status is rejected when the response lacks the required tokens.</summary>
     [Fact]
     public async Task RejectsSuccessfulResponseWithoutTokens()
     {
@@ -85,6 +89,7 @@ public sealed class AuthApiClientTests
     private static HttpResponseMessage JsonResponse(HttpStatusCode status, string body) =>
         new(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
 
+    /// <summary>Routes test HTTP requests through a supplied response function.</summary>
     private sealed class StubHandler(Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> send)
         : HttpMessageHandler
     {

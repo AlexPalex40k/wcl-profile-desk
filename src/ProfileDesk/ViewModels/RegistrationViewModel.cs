@@ -5,6 +5,7 @@ using ProfileDesk.Presentation;
 
 namespace ProfileDesk.ViewModels;
 
+/// <summary>Validates registration details and allows an automatic sign-in failure to be retried without creating another account.</summary>
 public sealed partial class RegistrationViewModel(UiPreferences preferences, AuthService auth)
     : AuthFormViewModel(preferences)
 {

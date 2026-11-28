@@ -2,6 +2,7 @@ using ProfileDesk.Presentation;
 
 namespace ProfileDesk.ViewModels;
 
+/// <summary>Supplies localized project and developer details for the About section.</summary>
 public sealed class AboutViewModel(UiPreferences preferences)
 {
     public UiPreferences Preferences { get; } = preferences;

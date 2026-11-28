@@ -2,6 +2,7 @@ using ProfileDesk.Authentication;
 
 namespace ProfileDesk.Presentation;
 
+/// <summary>Provides captions, validation messages, and status text in the selected language.</summary>
 public sealed class UiText(UiLanguage language)
 {
     public UiLanguage Language { get; } = language;
@@ -47,6 +48,7 @@ public sealed class UiText(UiLanguage language)
     private string Choose(string english, string russian) =>
         Language == UiLanguage.Russian ? russian : english;
 
+    /// <summary>Returns a localized explanation for the specified authentication failure.</summary>
     public string ForFailure(AuthFailure failure) => failure switch
     {
         AuthFailure.InvalidInput => Choose("Check the information you entered.", "Проверьте введённые данные."),

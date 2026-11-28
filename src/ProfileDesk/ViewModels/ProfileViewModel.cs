@@ -6,11 +6,13 @@ using ProfileDesk.Presentation;
 
 namespace ProfileDesk.ViewModels;
 
+/// <summary>Provides the signed-in profile and keeps its avatar in sync with session changes.</summary>
 public sealed partial class ProfileViewModel : ObservableObject, IDisposable
 {
     private readonly AvatarLoader avatarLoader;
     private CancellationTokenSource? avatarRequest;
 
+    /// <summary>Creates the profile page and subscribes to changes in the current user.</summary>
     public ProfileViewModel(UiPreferences preferences, AuthSession session, AvatarLoader avatarLoader)
     {
         Preferences = preferences;
@@ -61,6 +63,7 @@ public sealed partial class ProfileViewModel : ObservableObject, IDisposable
         previous?.Dispose();
     }
 
+    /// <summary>Unsubscribes from session changes, cancels any avatar download, and releases the current bitmap.</summary>
     public void Dispose()
     {
         Session.PropertyChanged -= OnSessionChanged;

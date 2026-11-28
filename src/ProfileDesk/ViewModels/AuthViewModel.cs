@@ -4,6 +4,7 @@ using ProfileDesk.Presentation;
 
 namespace ProfileDesk.ViewModels;
 
+/// <summary>Controls the account panel's sign-in, sign-out, and registration commands.</summary>
 public sealed partial class AuthViewModel(
     UiPreferences preferences, AuthService auth, AuthSession session, IRegistrationDialog registration)
     : AuthFormViewModel(preferences)
