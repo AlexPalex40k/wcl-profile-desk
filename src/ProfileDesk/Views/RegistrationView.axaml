@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ProfileDesk.ViewModels"
+        x:DataType="vm:RegistrationViewModel"
+        Title="{Binding Preferences.Text.CreateAccount}"
+        RequestedThemeVariant="{Binding Preferences.IsDark, Converter={StaticResource ThemeVariant}}"
+        Background="{DynamicResource DeskBackground}"
+        WindowStartupLocation="CenterOwner"
+        SizeToContent="Height" Width="460" CanResize="False" ShowInTaskbar="False">
+  <Border Classes="card" Margin="20">
+    <StackPanel Spacing="15">
+      <TextBlock Classes="heading" Text="{Binding Preferences.Text.CreateAccount}" />
+      <StackPanel Spacing="12" IsEnabled="{Binding !IsBusy}">
+        <StackPanel Spacing="5" IsEnabled="{Binding !AccountCreated}">
+          <TextBlock Classes="label" Text="{Binding Preferences.Text.Name}" />
+          <TextBox Text="{Binding Name}" MaxLength="100" AutomationProperties.Name="{Binding Preferences.Text.Name}" />
+        </StackPanel>
+        <StackPanel Spacing="5" IsEnabled="{Binding !AccountCreated}">
+          <TextBlock Classes="label" Text="{Binding Preferences.Text.Email}" />
+          <TextBox Text="{Binding Email}" AutomationProperties.Name="{Binding Preferences.Text.Email}" />
+        </StackPanel>
+        <StackPanel Spacing="5">
+          <TextBlock Classes="label" Text="{Binding Preferences.Text.Password}" />
+          <TextBox Text="{Binding Password}" PasswordChar="●" AutomationProperties.Name="{Binding Preferences.Text.Password}" />
+        </StackPanel>
+      </StackPanel>
+      <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" AutomationProperties.Name="{Binding Preferences.Text.Working}" />
+      <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}"
+                 AutomationProperties.LiveSetting="Polite" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" IsEnabled="{Binding !IsBusy}">
+        <Button Content="{Binding Preferences.Text.Cancel}" Command="{Binding CancelCommand}" IsCancel="True" />
+        <Button Classes="accent" Content="{Binding Preferences.Text.CreateAccount}" Command="{Binding SubmitCommand}"
+                IsVisible="{Binding !AccountCreated}" IsDefault="True" />
+        <Button Classes="accent" Content="{Binding Preferences.Text.SignIn}" Command="{Binding SubmitCommand}"
+                IsVisible="{Binding AccountCreated}" IsDefault="True" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>

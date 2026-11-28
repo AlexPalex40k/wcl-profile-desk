@@ -17,6 +17,8 @@
           </StackPanel>
           <Button Classes="accent" Content="{Binding Preferences.Text.SignIn}" Command="{Binding SignInCommand}" IsDefault="True"
                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+          <Button Content="{Binding Preferences.Text.CreateAccount}" Command="{Binding OpenRegistrationCommand}"
+                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
         </StackPanel>
         <StackPanel Spacing="12" IsVisible="{Binding Session.IsAuthenticated}" IsEnabled="{Binding !IsBusy}">
           <TextBlock Classes="muted" Text="{Binding Preferences.Text.SignedIn}" />

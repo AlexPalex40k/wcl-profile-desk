@@ -18,11 +18,18 @@ public sealed class UiText(UiLanguage language)
     public string Role => Choose("Role", "Роль");
     public string Password => Choose("Password", "Пароль");
     public string SignIn => Choose("Sign in", "Войти");
+    public string CreateAccount => Choose("Create account", "Создать аккаунт");
+    public string Cancel => Choose("Cancel", "Отмена");
     public string SignOut => Choose("Sign out", "Выйти");
     public string SignedIn => Choose("Signed in", "Вход выполнен");
     public string Working => Choose("Please wait…", "Подождите…");
     public string InvalidEmail => Choose("Enter a valid email address.", "Укажите корректный адрес электронной почты.");
     public string PasswordRequired => Choose("Enter your password.", "Введите пароль.");
+    public string InvalidName => Choose("Enter a name of 1–100 characters.", "Введите имя длиной от 1 до 100 символов.");
+    public string InvalidPassword => Choose("Use at least 8 characters for the password.", "Пароль должен содержать не менее 8 символов.");
+    public string RegistrationSignInFailed => Choose(
+        "Registration succeeded. You can retry signing in.",
+        "Регистрация прошла. Вы можете повторить вход.");
     public string LogoutNotRevoked => Choose(
         "You are signed out on this device. The API could not confirm that the session was revoked.",
         "На этом устройстве выполнен выход. API не подтвердил завершение сессии.");

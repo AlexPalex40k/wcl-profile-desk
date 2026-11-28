@@ -4,10 +4,23 @@ using ProfileDesk.Presentation;
 
 namespace ProfileDesk.ViewModels;
 
-public sealed partial class AuthViewModel(UiPreferences preferences, AuthService auth, AuthSession session)
+public sealed partial class AuthViewModel(
+    UiPreferences preferences, AuthService auth, AuthSession session, IRegistrationDialog registration)
     : AuthFormViewModel(preferences)
 {
     public AuthSession Session { get; } = session;
+
+    [RelayCommand]
+    private async Task OpenRegistrationAsync()
+    {
+        if (IsBusy || Session.IsAuthenticated)
+            return;
+
+        ShowError(null);
+        await registration.ShowAsync(Email.Trim());
+        if (Session.IsAuthenticated)
+            Password = string.Empty;
+    }
 
     [RelayCommand]
     private async Task SignInAsync(CancellationToken cancellationToken)

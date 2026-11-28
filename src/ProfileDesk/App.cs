@@ -25,6 +25,9 @@ public sealed partial class App : Application
                 .AddSingleton<AuthSession>()
                 .AddSingleton<AuthService>()
                 .AddSingleton<AvatarLoader>()
+                .AddSingleton<IRegistrationDialog>(provider => new RegistrationDialog(
+                    () => desktop.MainWindow ?? throw new InvalidOperationException("The main window is not ready."),
+                    () => ActivatorUtilities.CreateInstance<RegistrationViewModel>(provider)))
                 .AddSingleton<AuthViewModel>()
                 .AddSingleton<ProfileViewModel>()
                 .AddSingleton<AboutViewModel>()

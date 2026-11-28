@@ -16,7 +16,7 @@ public sealed class NavigationTests
         using var avatarLoader = new AvatarLoader();
         using var profile = new ProfileViewModel(preferences, session, avatarLoader);
         var about = new AboutViewModel(preferences);
-        using var auth = new AuthViewModel(preferences, new AuthService(new AuthApiClient(http), session), session);
+        using var auth = new AuthViewModel(preferences, new AuthService(new AuthApiClient(http), session), session, new UnusedDialog());
         var main = new MainViewModel(preferences, profile, about, auth);
         Assert.Same(profile, main.SelectedSection.Page);
         main.SelectedSection = main.Sections[1];
@@ -30,5 +30,10 @@ public sealed class NavigationTests
         main.UseEnglishCommand.Execute(null);
 
         Assert.Equal("About", main.SelectedSection.Title);
+    }
+
+    private sealed class UnusedDialog : IRegistrationDialog
+    {
+        public Task ShowAsync(string email) => throw new NotSupportedException();
     }
 }

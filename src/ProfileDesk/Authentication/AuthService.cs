@@ -2,6 +2,9 @@ namespace ProfileDesk.Authentication;
 
 public sealed class AuthService(IAuthApi api, AuthSession session)
 {
+    public Task RegisterAsync(string email, string name, string password, CancellationToken cancellationToken) =>
+        api.RegisterAsync(email, name, password, cancellationToken);
+
     public async Task SignInAsync(string email, string password, CancellationToken cancellationToken)
     {
         var tokens = await api.LoginAsync(email, password, cancellationToken);

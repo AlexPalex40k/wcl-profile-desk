@@ -51,5 +51,9 @@ public abstract partial class AuthFormViewModel : ObservableObject, IDisposable
             OnPropertyChanged(nameof(Error));
     }
 
-    public void Dispose() => Preferences.PropertyChanged -= OnPreferencesChanged;
+    public void Dispose()
+    {
+        Preferences.PropertyChanged -= OnPreferencesChanged;
+        Password = string.Empty;
+    }
 }
