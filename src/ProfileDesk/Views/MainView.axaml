@@ -3,7 +3,7 @@
         xmlns:vm="using:ProfileDesk.ViewModels"
         x:DataType="vm:MainViewModel"
         Title="Profile Desk"
-        Width="1000" Height="650" MinWidth="820" MinHeight="490"
+        Width="1000" Height="575" MinWidth="820" MinHeight="490"
         Background="{DynamicResource DeskBackground}"
         RequestedThemeVariant="{Binding Preferences.IsDark, Converter={StaticResource ThemeVariant}}"
         WindowStartupLocation="CenterScreen">
