@@ -4,6 +4,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
+using ProfileDesk.Authentication;
 using ProfileDesk.Presentation;
 using ProfileDesk.ViewModels;
 
@@ -19,6 +20,10 @@ public sealed partial class App : Application
         {
             var services = new ServiceCollection()
                 .AddSingleton(new UiPreferences { IsDark = ActualThemeVariant == ThemeVariant.Dark })
+                .AddSingleton(_ => CreateAuthHttpClient())
+                .AddSingleton<IAuthApi, AuthApiClient>()
+                .AddSingleton<AuthSession>()
+                .AddSingleton<AuthService>()
                 .AddSingleton<ProfileViewModel>()
                 .AddSingleton<AboutViewModel>()
                 .AddSingleton<MainViewModel>()
@@ -32,5 +37,19 @@ public sealed partial class App : Application
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    private static HttpClient CreateAuthHttpClient()
+    {
+        var client = new HttpClient
+        {
+            BaseAddress = new Uri("https://fakeapifordevs.vercel.app/"),
+            Timeout = TimeSpan.FromSeconds(15)
+        };
+        var demoKey = Environment.GetEnvironmentVariable("PROFILE_DESK_DEMO_KEY");
+        if (!string.IsNullOrWhiteSpace(demoKey))
+            client.DefaultRequestHeaders.Add("X-Demo-Key", demoKey);
+
+        return client;
     }
 }
