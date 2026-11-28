@@ -1,9 +1,61 @@
 <Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ProfileDesk.ViewModels"
+        x:DataType="vm:MainViewModel"
         Title="Profile Desk"
-        Width="960" Height="640"
+        Width="1000" Height="650" MinWidth="820" MinHeight="490"
+        Background="{DynamicResource DeskBackground}"
+        RequestedThemeVariant="{Binding Preferences.IsDark, Converter={StaticResource ThemeVariant}}"
         WindowStartupLocation="CenterScreen">
-  <TextBlock HorizontalAlignment="Center"
-             VerticalAlignment="Center"
-             FontSize="28"
-             Text="Profile Desk" />
+  <Window.DataTemplates>
+    <DataTemplate DataType="vm:ProfileViewModel">
+      <ContentControl Content="{Binding}" ContentTemplate="{StaticResource ProfilePage}" />
+    </DataTemplate>
+    <DataTemplate DataType="vm:AboutViewModel">
+      <ContentControl Content="{Binding}" ContentTemplate="{StaticResource AboutPage}" />
+    </DataTemplate>
+  </Window.DataTemplates>
+
+  <Grid RowDefinitions="72,*">
+    <Border Background="{DynamicResource DeskSurface}" BorderBrush="{DynamicResource DeskStroke}"
+            BorderThickness="0,0,0,1" Padding="24,0">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+          <Border Width="36" Height="36" CornerRadius="9" Background="{DynamicResource DeskAccentSurface}">
+            <Path Data="M3,5 H21 V19 H3 Z M7,10 A2,2 0 1 1 11,10 A2,2 0 1 1 7,10 M6,16 C6,12 12,12 12,16 M14,9 H18 M14,13 H18"
+                  Width="20" Height="20" Stretch="Uniform" StrokeThickness="1.6"
+                  Stroke="{DynamicResource DeskAccentInk}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <TextBlock Text="Profile Desk" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+          <ToggleSwitch IsChecked="{Binding Preferences.IsDark}" OnContent="{Binding Preferences.Text.Appearance}"
+                        OffContent="{Binding Preferences.Text.Appearance}"
+                        AutomationProperties.Name="{Binding Preferences.Text.Appearance}" />
+          <StackPanel Orientation="Horizontal" Spacing="4"
+                      AutomationProperties.Name="{Binding Preferences.Text.LanguageLabel}">
+            <Button Content="EN" Command="{Binding UseEnglishCommand}" AutomationProperties.Name="English" />
+            <Button Content="RU" Command="{Binding UseRussianCommand}" AutomationProperties.Name="Русский" />
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="176,*,280" ColumnSpacing="18" Margin="24">
+      <ListBox ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection}"
+               Background="Transparent" Padding="0" VerticalAlignment="Top">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:NavigationItem">
+            <TextBlock Text="{Binding Title}" Margin="5,3" />
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Disabled">
+        <ContentControl Content="{Binding SelectedSection.Page}" HorizontalContentAlignment="Stretch" />
+      </ScrollViewer>
+      <Border Grid.Column="2" Classes="card" VerticalAlignment="Top">
+        <TextBlock Text="{Binding Preferences.Text.Account}" FontSize="19" FontWeight="SemiBold" />
+      </Border>
+    </Grid>
+  </Grid>
 </Window>

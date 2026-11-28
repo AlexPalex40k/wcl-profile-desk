@@ -2,7 +2,9 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
+using ProfileDesk.Presentation;
 using ProfileDesk.ViewModels;
 
 namespace ProfileDesk;
@@ -16,6 +18,9 @@ public sealed partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             var services = new ServiceCollection()
+                .AddSingleton(new UiPreferences { IsDark = ActualThemeVariant == ThemeVariant.Dark })
+                .AddSingleton<ProfileViewModel>()
+                .AddSingleton<AboutViewModel>()
                 .AddSingleton<MainViewModel>()
                 .BuildServiceProvider();
 
