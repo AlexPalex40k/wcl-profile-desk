@@ -20,12 +20,16 @@ public sealed partial class RegistrationViewModel(UiPreferences preferences, Aut
     private async Task SubmitAsync(CancellationToken cancellationToken)
     {
         if (IsBusy)
+        {
             return;
+        }
 
         ShowError(null);
         var address = registeredEmail;
         if (address is null && !TryGetEmail(out address))
+        {
             return;
+        }
 
         var fullName = Name.Trim();
         if (!AccountCreated && fullName.Length is 0 or > 100)
@@ -57,9 +61,13 @@ public sealed partial class RegistrationViewModel(UiPreferences preferences, Aut
         {
             var failure = exception.Failure;
             if (AccountCreated)
+            {
                 ShowError(text => text.RegistrationSignInFailed + " " + text.ForFailure(failure));
+            }
             else
+            {
                 ShowFailure(failure);
+            }
         }
         finally
         {
@@ -77,6 +85,8 @@ public sealed partial class RegistrationViewModel(UiPreferences preferences, Aut
     private void Cancel()
     {
         if (!IsBusy)
+        {
             CloseRequested?.Invoke(this, EventArgs.Empty);
+        }
     }
 }

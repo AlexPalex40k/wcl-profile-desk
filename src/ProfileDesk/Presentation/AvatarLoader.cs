@@ -15,7 +15,9 @@ public sealed class AvatarLoader : IDisposable
     public async Task<Bitmap?> LoadAsync(Uri uri, CancellationToken cancellationToken)
     {
         if (uri.Scheme != Uri.UriSchemeHttps || uri.Host != "avatar.vercel.sh")
+        {
             return null;
+        }
 
         try
         {
@@ -30,6 +32,8 @@ public sealed class AvatarLoader : IDisposable
         }
     }
 
-    /// <summary>Releases the HTTP client used for avatar downloads.</summary>
-    public void Dispose() => http.Dispose();
+    public void Dispose()
+    {
+        http.Dispose();
+    }
 }

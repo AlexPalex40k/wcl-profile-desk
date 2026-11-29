@@ -18,6 +18,7 @@ public sealed partial class ProfileViewModel : ObservableObject, IDisposable
         Preferences = preferences;
         Session = session;
         this.avatarLoader = avatarLoader;
+
         session.PropertyChanged += OnSessionChanged;
     }
 
@@ -29,7 +30,9 @@ public sealed partial class ProfileViewModel : ObservableObject, IDisposable
     private void OnSessionChanged(object? sender, PropertyChangedEventArgs args)
     {
         if (args.PropertyName == nameof(AuthSession.User))
+        {
             _ = UpdateAvatarAsync(Session.User?.Avatar);
+        }
     }
 
     private async Task UpdateAvatarAsync(Uri? uri)
@@ -37,7 +40,9 @@ public sealed partial class ProfileViewModel : ObservableObject, IDisposable
         avatarRequest?.Cancel();
         SetAvatar(null);
         if (uri is null)
+        {
             return;
+        }
 
         using var request = new CancellationTokenSource();
         avatarRequest = request;
@@ -45,14 +50,20 @@ public sealed partial class ProfileViewModel : ObservableObject, IDisposable
         {
             var bitmap = await avatarLoader.LoadAsync(uri, request.Token);
             if (request.IsCancellationRequested)
+            {
                 bitmap?.Dispose();
+            }
             else
+            {
                 SetAvatar(bitmap);
+            }
         }
         finally
         {
             if (ReferenceEquals(avatarRequest, request))
+            {
                 avatarRequest = null;
+            }
         }
     }
 
@@ -63,7 +74,6 @@ public sealed partial class ProfileViewModel : ObservableObject, IDisposable
         previous?.Dispose();
     }
 
-    /// <summary>Unsubscribes from session changes, cancels any avatar download, and releases the current bitmap.</summary>
     public void Dispose()
     {
         Session.PropertyChanged -= OnSessionChanged;

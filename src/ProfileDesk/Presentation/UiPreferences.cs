@@ -15,16 +15,24 @@ public sealed partial class UiPreferences : ObservableObject
     public UiText Text { get; private set; } = new(UiLanguage.English);
 
     [RelayCommand]
-    private void UseEnglish() => SetLanguage(UiLanguage.English);
+    private void UseEnglish()
+    {
+        SetLanguage(UiLanguage.English);
+    }
 
     [RelayCommand]
-    private void UseRussian() => SetLanguage(UiLanguage.Russian);
+    private void UseRussian()
+    {
+        SetLanguage(UiLanguage.Russian);
+    }
 
     /// <summary>Replaces the display strings and notifies bindings when the requested language differs from the current language.</summary>
     public void SetLanguage(UiLanguage language)
     {
         if (Text.Language == language)
+        {
             return;
+        }
 
         Text = new UiText(language);
         OnPropertyChanged(nameof(Text));

@@ -8,10 +8,14 @@ namespace ProfileDesk.Presentation;
 public sealed class ThemeVariantConverter : IValueConverter
 {
     /// <summary>Returns the dark variant for <see langword="true"/> and the light variant for other values.</summary>
-    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-        value is true ? ThemeVariant.Dark : ThemeVariant.Light;
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        return value is true ? ThemeVariant.Dark : ThemeVariant.Light;
+    }
 
     /// <summary>Always throws because theme conversion is used only in one-way bindings.</summary>
-    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
         throw new NotSupportedException();
+    }
 }

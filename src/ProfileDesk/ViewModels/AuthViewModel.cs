@@ -15,23 +15,31 @@ public sealed partial class AuthViewModel(
     private async Task OpenRegistrationAsync()
     {
         if (IsBusy || Session.IsAuthenticated)
+        {
             return;
+        }
 
         ShowError(null);
         await registration.ShowAsync(Email.Trim());
         if (Session.IsAuthenticated)
+        {
             Password = string.Empty;
+        }
     }
 
     [RelayCommand]
     private async Task SignInAsync(CancellationToken cancellationToken)
     {
         if (IsBusy || Session.IsAuthenticated)
+        {
             return;
+        }
 
         ShowError(null);
         if (!TryGetEmail(out var address))
+        {
             return;
+        }
         if (string.IsNullOrEmpty(Password))
         {
             ShowError(text => text.PasswordRequired);
@@ -58,7 +66,9 @@ public sealed partial class AuthViewModel(
     private async Task SignOutAsync(CancellationToken cancellationToken)
     {
         if (IsBusy || !Session.IsAuthenticated)
+        {
             return;
+        }
 
         ShowError(null);
         IsBusy = true;

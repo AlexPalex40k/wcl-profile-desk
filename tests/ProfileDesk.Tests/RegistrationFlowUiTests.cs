@@ -165,11 +165,15 @@ public sealed class RegistrationFlowUiTests
         window.MouseUp(position.Value, MouseButton.Left);
     }
 
-    private static IEnumerable<string?> VisibleText(Window window) =>
-        VisibleControls<TextBlock>(window).Select(text => text.Text);
+    private static IEnumerable<string?> VisibleText(Window window)
+    {
+        return VisibleControls<TextBlock>(window).Select(text => text.Text);
+    }
 
-    private static IEnumerable<T> VisibleControls<T>(Window window) where T : Control =>
-        window.GetVisualDescendants().OfType<T>().Where(control => control.IsEffectivelyVisible);
+    private static IEnumerable<T> VisibleControls<T>(Window window) where T : Control
+    {
+        return window.GetVisualDescendants().OfType<T>().Where(control => control.IsEffectivelyVisible);
+    }
 
     /// <summary>Provides deterministic responses and verifies that credentials entered in the UI reach the API.</summary>
     private sealed class AuthFlowHandler(bool failFirstLogin = false) : HttpMessageHandler
@@ -228,7 +232,9 @@ public sealed class RegistrationFlowUiTests
             Assert.Equal(TestPassword, body.GetProperty("password").GetString());
         }
 
-        private static HttpResponseMessage Json(HttpStatusCode status, string body) =>
-            new(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
+        private static HttpResponseMessage Json(HttpStatusCode status, string body)
+        {
+            return new(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
+        }
     }
 }

@@ -19,7 +19,9 @@ public sealed class AuthApiClient(HttpClient http) : IAuthApiClient
         using var request = Post("register", new { email, name, password });
         var result = await SendAsync<RegistrationResponse>(request, cancellationToken).ConfigureAwait(false);
         if (string.IsNullOrWhiteSpace(result.Id))
+        {
             throw new AuthException(AuthFailure.UnexpectedResponse);
+        }
     }
 
     /// <summary>Posts the credentials and returns the access and refresh tokens required for the session.</summary>
@@ -28,7 +30,9 @@ public sealed class AuthApiClient(HttpClient http) : IAuthApiClient
         using var request = Post("login", new { email, password });
         var result = await SendAsync<TokenResponse>(request, cancellationToken).ConfigureAwait(false);
         if (string.IsNullOrWhiteSpace(result.AccessToken) || string.IsNullOrWhiteSpace(result.RefreshToken))
+        {
             throw new AuthException(AuthFailure.UnexpectedResponse);
+        }
 
         return new AuthTokens(result.AccessToken, result.RefreshToken);
     }
@@ -57,11 +61,15 @@ public sealed class AuthApiClient(HttpClient http) : IAuthApiClient
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", tokens.AccessToken);
         var result = await SendAsync<LogoutResponse>(request, cancellationToken).ConfigureAwait(false);
         if (!result.Success)
+        {
             throw new AuthException(AuthFailure.UnexpectedResponse);
+        }
     }
 
-    private static HttpRequestMessage Post<T>(string operation, T body) =>
-        new(HttpMethod.Post, $"api/auth/{operation}") { Content = JsonContent.Create(body, options: Json) };
+    private static HttpRequestMessage Post<T>(string operation, T body)
+    {
+        return new(HttpMethod.Post, $"api/auth/{operation}") { Content = JsonContent.Create(body, options: Json) };
+    }
 
     private async Task<T> SendAsync<T>(HttpRequestMessage request, CancellationToken cancellationToken)
     {
@@ -69,7 +77,9 @@ public sealed class AuthApiClient(HttpClient http) : IAuthApiClient
         {
             using var response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
             if (!response.IsSuccessStatusCode)
+            {
                 throw new AuthException(ClassifyStatus(response.StatusCode));
+            }
 
             return await response.Content.ReadFromJsonAsync<T>(Json, cancellationToken).ConfigureAwait(false)
                 ?? throw new AuthException(AuthFailure.UnexpectedResponse);
@@ -88,16 +98,19 @@ public sealed class AuthApiClient(HttpClient http) : IAuthApiClient
         }
     }
 
-    private static AuthFailure ClassifyStatus(HttpStatusCode status) => status switch
+    private static AuthFailure ClassifyStatus(HttpStatusCode status)
     {
-        HttpStatusCode.BadRequest or HttpStatusCode.UnprocessableEntity => AuthFailure.InvalidInput,
-        HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden => AuthFailure.Unauthorized,
-        HttpStatusCode.Conflict => AuthFailure.Conflict,
-        HttpStatusCode.TooManyRequests => AuthFailure.RateLimited,
-        HttpStatusCode.RequestTimeout or HttpStatusCode.GatewayTimeout => AuthFailure.Timeout,
-        >= HttpStatusCode.InternalServerError => AuthFailure.ServiceUnavailable,
-        _ => AuthFailure.UnexpectedResponse
-    };
+        return status switch
+        {
+            HttpStatusCode.BadRequest or HttpStatusCode.UnprocessableEntity => AuthFailure.InvalidInput,
+            HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden => AuthFailure.Unauthorized,
+            HttpStatusCode.Conflict => AuthFailure.Conflict,
+            HttpStatusCode.TooManyRequests => AuthFailure.RateLimited,
+            HttpStatusCode.RequestTimeout or HttpStatusCode.GatewayTimeout => AuthFailure.Timeout,
+            >= HttpStatusCode.InternalServerError => AuthFailure.ServiceUnavailable,
+            _ => AuthFailure.UnexpectedResponse
+        };
+    }
 
     /// <summary>Contains the account ID needed to verify a registration response.</summary>
     private sealed record RegistrationResponse(string? Id);

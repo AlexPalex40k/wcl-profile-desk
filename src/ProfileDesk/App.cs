@@ -14,7 +14,10 @@ namespace ProfileDesk;
 public sealed partial class App : Application
 {
     /// <summary>Loads the application-wide styles and resources declared in XAML.</summary>
-    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+    public override void Initialize()
+    {
+        AvaloniaXamlLoader.Load(this);
+    }
 
     /// <summary>Creates the service provider and main window for the desktop lifetime.</summary>
     public override void OnFrameworkInitializationCompleted()
@@ -62,7 +65,9 @@ public sealed partial class App : Application
         };
         var demoKey = Environment.GetEnvironmentVariable("PROFILE_DESK_DEMO_KEY");
         if (!string.IsNullOrWhiteSpace(demoKey))
+        {
             client.DefaultRequestHeaders.Add("X-Demo-Key", demoKey);
+        }
 
         return client;
     }

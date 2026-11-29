@@ -4,8 +4,10 @@ namespace ProfileDesk.Authentication;
 public sealed class AuthService(IAuthApiClient api, AuthSession session)
 {
     /// <summary>Creates an account through the API without changing the current session.</summary>
-    public Task RegisterAsync(string email, string name, string password, CancellationToken cancellationToken) =>
-        api.RegisterAsync(email, name, password, cancellationToken);
+    public Task RegisterAsync(string email, string name, string password, CancellationToken cancellationToken)
+    {
+        return api.RegisterAsync(email, name, password, cancellationToken);
+    }
 
     /// <summary>Authenticates the credentials and loads the current profile before publishing the local session.</summary>
     public async Task SignInAsync(string email, string password, CancellationToken cancellationToken)
@@ -21,6 +23,8 @@ public sealed class AuthService(IAuthApiClient api, AuthSession session)
         var tokens = session.Tokens;
         session.Clear();
         if (tokens is not null)
+        {
             await api.LogoutAsync(tokens, cancellationToken);
+        }
     }
 }

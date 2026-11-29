@@ -118,13 +118,15 @@ public sealed class AuthServiceTests
         Assert.Empty(api.Calls);
     }
 
-    private static RegistrationViewModel CreateRegistration(FakeApi api, AuthSession session) =>
-        new(new UiPreferences(), new AuthService(api, session))
+    private static RegistrationViewModel CreateRegistration(FakeApi api, AuthSession session)
+    {
+        return new(new UiPreferences(), new AuthService(api, session))
         {
             Name = "Test User",
             Email = "test@example.com",
             Password = "fake-password"
         };
+    }
 
     /// <summary>Records authentication requests and provides configurable responses for workflow tests.</summary>
     private sealed class FakeApi : IAuthApiClient

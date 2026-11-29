@@ -15,10 +15,13 @@ public sealed class NavigationItem : ObservableObject
         this.preferences = preferences;
         this.getTitle = getTitle;
         Page = page;
+
         preferences.PropertyChanged += (_, args) =>
         {
             if (args.PropertyName == nameof(UiPreferences.Text))
+            {
                 OnPropertyChanged(nameof(Title));
+            }
         };
     }
 

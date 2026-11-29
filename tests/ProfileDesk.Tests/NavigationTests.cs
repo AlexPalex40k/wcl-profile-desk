@@ -38,6 +38,9 @@ public sealed class NavigationTests
     private sealed class UnusedDialog : IRegistrationDialog
     {
         /// <summary>Throws if a navigation test inadvertently opens the registration dialog.</summary>
-        public Task ShowAsync(string email) => throw new NotSupportedException();
+        public Task ShowAsync(string email)
+        {
+            throw new NotSupportedException();
+        }
     }
 }

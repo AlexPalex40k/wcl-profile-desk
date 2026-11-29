@@ -37,7 +37,10 @@ public abstract partial class AuthFormViewModel : ObservableObject, IDisposable
         return false;
     }
 
-    protected void ShowFailure(AuthFailure failure) => ShowError(text => text.ForFailure(failure));
+    protected void ShowFailure(AuthFailure failure)
+    {
+        ShowError(text => text.ForFailure(failure));
+    }
 
     protected void ShowError(Func<UiText, string>? message)
     {
@@ -49,10 +52,11 @@ public abstract partial class AuthFormViewModel : ObservableObject, IDisposable
     private void OnPreferencesChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs args)
     {
         if (args.PropertyName == nameof(UiPreferences.Text))
+        {
             OnPropertyChanged(nameof(Error));
+        }
     }
 
-    /// <summary>Stops listening for language changes and clears the form's password field.</summary>
     public void Dispose()
     {
         Preferences.PropertyChanged -= OnPreferencesChanged;

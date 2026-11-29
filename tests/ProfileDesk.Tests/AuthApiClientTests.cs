@@ -86,14 +86,18 @@ public sealed class AuthApiClientTests
 
     private static CancellationToken TestContextToken => CancellationToken.None;
 
-    private static HttpResponseMessage JsonResponse(HttpStatusCode status, string body) =>
-        new(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
+    private static HttpResponseMessage JsonResponse(HttpStatusCode status, string body)
+    {
+        return new(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
+    }
 
     /// <summary>Routes test HTTP requests through a supplied response function.</summary>
     private sealed class StubHandler(Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> send)
         : HttpMessageHandler
     {
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
-            send(request, cancellationToken);
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            return send(request, cancellationToken);
+        }
     }
 }

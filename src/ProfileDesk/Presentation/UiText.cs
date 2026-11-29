@@ -45,19 +45,24 @@ public sealed class UiText(UiLanguage language)
         "Profile Desk is an Avalonia desktop app for signing in, registering and viewing an account profile.",
         "Profile Desk — десктопное приложение на Avalonia для входа, регистрации и просмотра профиля.");
 
-    private string Choose(string english, string russian) =>
-        Language == UiLanguage.Russian ? russian : english;
+    private string Choose(string english, string russian)
+    {
+        return Language == UiLanguage.Russian ? russian : english;
+    }
 
     /// <summary>Returns a localized explanation for the specified authentication failure.</summary>
-    public string ForFailure(AuthFailure failure) => failure switch
+    public string ForFailure(AuthFailure failure)
     {
-        AuthFailure.InvalidInput => Choose("Check the information you entered.", "Проверьте введённые данные."),
-        AuthFailure.Unauthorized => Choose("The API declined authorization.", "API отклонил авторизацию."),
-        AuthFailure.Conflict => Choose("An account with this email already exists.", "Аккаунт с этой почтой уже существует."),
-        AuthFailure.RateLimited => Choose("Too many requests. Try again shortly.", "Слишком много запросов. Попробуйте чуть позже."),
-        AuthFailure.ServiceUnavailable => Choose("The API is temporarily unavailable.", "API временно недоступен."),
-        AuthFailure.Network => Choose("Check your connection and try again.", "Проверьте подключение к сети и повторите попытку."),
-        AuthFailure.Timeout => Choose("The request timed out. Try again.", "Время ожидания запроса истекло. Попробуйте ещё раз."),
-        _ => Choose("The API returned an unexpected response.", "API вернул неожиданный ответ.")
-    };
+        return failure switch
+        {
+            AuthFailure.InvalidInput => Choose("Check the information you entered.", "Проверьте введённые данные."),
+            AuthFailure.Unauthorized => Choose("The API declined authorization.", "API отклонил авторизацию."),
+            AuthFailure.Conflict => Choose("An account with this email already exists.", "Аккаунт с этой почтой уже существует."),
+            AuthFailure.RateLimited => Choose("Too many requests. Try again shortly.", "Слишком много запросов. Попробуйте чуть позже."),
+            AuthFailure.ServiceUnavailable => Choose("The API is temporarily unavailable.", "API временно недоступен."),
+            AuthFailure.Network => Choose("Check your connection and try again.", "Проверьте подключение к сети и повторите попытку."),
+            AuthFailure.Timeout => Choose("The request timed out. Try again.", "Время ожидания запроса истекло. Попробуйте ещё раз."),
+            _ => Choose("The API returned an unexpected response.", "API вернул неожиданный ответ.")
+        };
+    }
 }
