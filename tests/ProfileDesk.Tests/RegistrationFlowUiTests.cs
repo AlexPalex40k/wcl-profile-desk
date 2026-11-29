@@ -30,11 +30,7 @@ public sealed class RegistrationFlowUiTests
     public async Task RegistrationShowsTheProfileAndSignOutReturnsToGuest()
     {
         var handler = new AuthFlowHandler();
-        var app = Assert.IsType<App>(Application.Current);
-        var (window, services) = app.CreateMainWindow(() => new HttpClient(handler)
-        {
-            BaseAddress = new Uri("https://auth.example.invalid/")
-        });
+        var (window, services) = CreateMainWindow(handler);
         using var disposeServices = services;
 
         try
@@ -42,15 +38,9 @@ public sealed class RegistrationFlowUiTests
             window.Show();
             AssertGuestView(window);
 
-            var openDialog = ClickButtonAsync(window, "Create account");
-            var dialog = Assert.Single(window.OwnedWindows);
-            Assert.True(dialog.IsVisible);
-
-            TypeInto(dialog, "Name", TestName);
-            TypeInto(dialog, "Email", TestEmail);
-            TypeInto(dialog, "Password", TestPassword);
+            var (dialog, dialogClosed) = OpenAndFillRegistrationForm(window);
             await ClickButtonAsync(dialog, "Create account");
-            await openDialog;
+            await dialogClosed;
             Dispatcher.UIThread.RunJobs();
 
             Assert.False(dialog.IsVisible);
@@ -78,6 +68,68 @@ public sealed class RegistrationFlowUiTests
         {
             window.Close();
         }
+    }
+
+    /// <summary>Verifies that a failed automatic sign-in can be retried from the dialog without registering again.</summary>
+    [AvaloniaFact]
+    public async Task RegistrationDialogAllowsSignInRetryAfterAutomaticSignInFails()
+    {
+        var handler = new AuthFlowHandler(failFirstLogin: true);
+        var (window, services) = CreateMainWindow(handler);
+        using var disposeServices = services;
+
+        try
+        {
+            window.Show();
+            var (dialog, dialogClosed) = OpenAndFillRegistrationForm(window);
+
+            await ClickButtonAsync(dialog, "Create account");
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.True(dialog.IsVisible);
+            AssertGuestView(window);
+            Assert.Contains("Registration succeeded. You can retry signing in. The API is temporarily unavailable.",
+                VisibleText(dialog));
+            Assert.DoesNotContain(VisibleControls<Button>(dialog), button => Equals(button.Content, "Create account"));
+            Assert.Equal(new[] { "POST /api/auth/register", "POST /api/auth/login" }, handler.Requests);
+
+            await ClickButtonAsync(dialog, "Sign in");
+            await dialogClosed;
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.False(dialog.IsVisible);
+            Assert.Empty(window.OwnedWindows);
+            Assert.Contains(TestName, VisibleText(window));
+            Assert.Contains(TestEmail, VisibleText(window));
+            Assert.Contains(VisibleControls<Button>(window), button => Equals(button.Content, "Sign out"));
+            Assert.Equal(
+                new[] { "POST /api/auth/register", "POST /api/auth/login", "POST /api/auth/login", "GET /api/auth/me" },
+                handler.Requests);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    private static (Window Window, IDisposable Services) CreateMainWindow(AuthFlowHandler handler)
+    {
+        var app = Assert.IsType<App>(Application.Current);
+        return app.CreateMainWindow(() => new HttpClient(handler)
+        {
+            BaseAddress = new Uri("https://auth.example.invalid/")
+        });
+    }
+
+    private static (Window Dialog, Task Closed) OpenAndFillRegistrationForm(Window window)
+    {
+        var dialogClosed = ClickButtonAsync(window, "Create account");
+        var dialog = Assert.Single(window.OwnedWindows);
+        Assert.True(dialog.IsVisible);
+        TypeInto(dialog, "Name", TestName);
+        TypeInto(dialog, "Email", TestEmail);
+        TypeInto(dialog, "Password", TestPassword);
+        return (dialog, dialogClosed);
     }
 
     private static void AssertGuestView(Window window)
@@ -120,8 +172,10 @@ public sealed class RegistrationFlowUiTests
         window.GetVisualDescendants().OfType<T>().Where(control => control.IsEffectivelyVisible);
 
     /// <summary>Provides deterministic responses and verifies that credentials entered in the UI reach the API.</summary>
-    private sealed class AuthFlowHandler : HttpMessageHandler
+    private sealed class AuthFlowHandler(bool failFirstLogin = false) : HttpMessageHandler
     {
+        private bool failNextLogin = failFirstLogin;
+
         public List<string> Requests { get; } = [];
 
         protected override async Task<HttpResponseMessage> SendAsync(
@@ -143,6 +197,11 @@ public sealed class RegistrationFlowUiTests
                 case "POST /api/auth/login":
                     using (var body = await ReadBodyAsync(request, cancellationToken))
                         AssertCredentials(body.RootElement);
+                    if (failNextLogin)
+                    {
+                        failNextLogin = false;
+                        return Json(HttpStatusCode.ServiceUnavailable, """{"error":"service_unavailable"}""");
+                    }
                     return Json(HttpStatusCode.OK, """{"access_token":"sample-access","refresh_token":"sample-refresh"}""");
                 case "GET /api/auth/me":
                     Assert.Equal("Bearer sample-access", request.Headers.Authorization?.ToString());
