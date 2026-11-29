@@ -33,14 +33,24 @@ public sealed class UiText(UiLanguage language)
     public string Working => GetString(nameof(Working));
     public string InvalidEmail => GetString(nameof(InvalidEmail));
     public string PasswordRequired => GetString(nameof(PasswordRequired));
-    public string InvalidName => GetString(nameof(InvalidName));
-    public string InvalidPassword => GetString(nameof(InvalidPassword));
     public string RegistrationSignInFailed => GetString(nameof(RegistrationSignInFailed));
     public string LogoutNotRevoked => GetString(nameof(LogoutNotRevoked));
     public string SharedDemoProfile => GetString(nameof(SharedDemoProfile));
     public string DeveloperName => GetString(nameof(DeveloperName));
     public string Specialization => GetString(nameof(Specialization));
     public string ProjectDescription => GetString(nameof(ProjectDescription));
+
+    /// <summary>Returns the localized validation message for a name outside the allowed length.</summary>
+    public string InvalidName(int maxLength)
+    {
+        return string.Format(culture, GetString(nameof(InvalidName)), maxLength);
+    }
+
+    /// <summary>Returns the localized validation message for a password below the required length.</summary>
+    public string InvalidPassword(int minLength)
+    {
+        return string.Format(culture, GetString(nameof(InvalidPassword)), minLength);
+    }
 
     /// <summary>Returns a localized explanation for the specified authentication failure.</summary>
     public string ForFailure(AuthFailure failure)

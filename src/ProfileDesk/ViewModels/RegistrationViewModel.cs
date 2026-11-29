@@ -9,7 +9,12 @@ namespace ProfileDesk.ViewModels;
 public sealed partial class RegistrationViewModel(UiPreferences preferences, AuthService auth)
     : AuthFormViewModel(preferences)
 {
+    private const int MaxNameLength = 100;
+    private const int MinPasswordLength = 8;
+
     private string? registeredEmail;
+
+    public int NameLengthLimit => MaxNameLength;
 
     public event EventHandler? CloseRequested;
 
@@ -32,14 +37,14 @@ public sealed partial class RegistrationViewModel(UiPreferences preferences, Aut
         }
 
         var fullName = Name.Trim();
-        if (!AccountCreated && fullName.Length is 0 or > 100)
+        if (!AccountCreated && fullName.Length is 0 or > MaxNameLength)
         {
-            ShowError(text => text.InvalidName);
+            ShowError(text => text.InvalidName(MaxNameLength));
             return;
         }
-        if (Password.Length < 8)
+        if (Password.Length < MinPasswordLength)
         {
-            ShowError(text => text.InvalidPassword);
+            ShowError(text => text.InvalidPassword(MinPasswordLength));
             return;
         }
 

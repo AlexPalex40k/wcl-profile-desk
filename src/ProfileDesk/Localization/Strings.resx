@@ -70,10 +70,10 @@
     <value>Enter your password.</value>
   </data>
   <data name="InvalidName" xml:space="preserve">
-    <value>Enter a name of 1–100 characters.</value>
+    <value>Enter a name of 1–{0} characters.</value>
   </data>
   <data name="InvalidPassword" xml:space="preserve">
-    <value>Use at least 8 characters for the password.</value>
+    <value>Use at least {0} characters for the password.</value>
   </data>
   <data name="RegistrationSignInFailed" xml:space="preserve">
     <value>Registration succeeded. You can retry signing in.</value>

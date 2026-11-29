@@ -49,7 +49,7 @@
                         Text="{Binding Preferences.Text.Name}" />
                     <TextBox
                         AutomationProperties.Name="{Binding Preferences.Text.Name}"
-                        MaxLength="100"
+                        MaxLength="{Binding NameLengthLimit}"
                         Text="{Binding Name}" />
                 </StackPanel>
                 <StackPanel

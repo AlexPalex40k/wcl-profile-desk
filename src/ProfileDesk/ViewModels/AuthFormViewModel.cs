@@ -8,6 +8,8 @@ namespace ProfileDesk.ViewModels;
 /// <summary>Shares credential fields, email validation, and localized feedback across authentication forms.</summary>
 public abstract partial class AuthFormViewModel : ObservableObject, IDisposable
 {
+    private const int MaxEmailAddressLength = 254;
+
     private Func<UiText, string>? errorText;
 
     protected AuthFormViewModel(UiPreferences preferences)
@@ -27,7 +29,7 @@ public abstract partial class AuthFormViewModel : ObservableObject, IDisposable
     protected bool TryGetEmail(out string address)
     {
         address = Email.Trim();
-        if (address.Length <= 254 && MailAddress.TryCreate(address, out var parsed)
+        if (address.Length <= MaxEmailAddressLength && MailAddress.TryCreate(address, out var parsed)
             && string.Equals(parsed.Address, address, StringComparison.Ordinal))
         {
             return true;

@@ -13,6 +13,8 @@ namespace ProfileDesk;
 /// <summary>Loads shared Avalonia resources and configures the desktop application's dependencies and lifetime.</summary>
 public sealed partial class App : Application
 {
+    private static readonly TimeSpan AuthRequestTimeout = TimeSpan.FromSeconds(15);
+
     /// <summary>Loads the application-wide styles and resources declared in XAML.</summary>
     public override void Initialize()
     {
@@ -61,7 +63,7 @@ public sealed partial class App : Application
         var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })
         {
             BaseAddress = new Uri("https://fakeapifordevs.vercel.app/"),
-            Timeout = TimeSpan.FromSeconds(15)
+            Timeout = AuthRequestTimeout
         };
         var demoKey = Environment.GetEnvironmentVariable("PROFILE_DESK_DEMO_KEY");
         if (!string.IsNullOrWhiteSpace(demoKey))

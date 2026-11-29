@@ -24,6 +24,7 @@ public sealed class RegistrationFlowUiTests
     private const string TestPassword = "sample-password";
     private const string TestId = "user-123";
     private const string TestRole = "reviewer";
+    private static readonly TimeSpan UiCommandTimeout = TimeSpan.FromSeconds(5);
 
     /// <summary>Registers from the dialog, verifies the automatically loaded profile, and signs out.</summary>
     [AvaloniaFact]
@@ -146,7 +147,7 @@ public sealed class RegistrationFlowUiTests
         Click(window, button);
         var execution = command.ExecutionTask;
         Assert.NotNull(execution);
-        return execution.WaitAsync(TimeSpan.FromSeconds(5));
+        return execution.WaitAsync(UiCommandTimeout);
     }
 
     private static void TypeInto(Window window, string label, string text)

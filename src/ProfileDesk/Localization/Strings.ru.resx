@@ -70,10 +70,10 @@
     <value>Введите пароль.</value>
   </data>
   <data name="InvalidName" xml:space="preserve">
-    <value>Введите имя длиной от 1 до 100 символов.</value>
+    <value>Введите имя длиной от 1 до {0} символов.</value>
   </data>
   <data name="InvalidPassword" xml:space="preserve">
-    <value>Пароль должен содержать не менее 8 символов.</value>
+    <value>Пароль должен содержать не менее {0} символов.</value>
   </data>
   <data name="RegistrationSignInFailed" xml:space="preserve">
     <value>Регистрация прошла. Вы можете повторить вход.</value>
