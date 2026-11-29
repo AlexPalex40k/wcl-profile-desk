@@ -43,14 +43,17 @@ public sealed class AuthApiClient(HttpClient http) : IAuthApiClient
         using var request = new HttpRequestMessage(HttpMethod.Get, "api/auth/me");
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
         var result = await SendAsync<ProfileResponse>(request, cancellationToken).ConfigureAwait(false);
-        if (string.IsNullOrWhiteSpace(result.Id) || string.IsNullOrWhiteSpace(result.Email)
-            || string.IsNullOrWhiteSpace(result.Name) || string.IsNullOrWhiteSpace(result.Role))
+        if (string.IsNullOrWhiteSpace(result.Id) ||
+            string.IsNullOrWhiteSpace(result.Email) ||
+            string.IsNullOrWhiteSpace(result.Name) ||
+            string.IsNullOrWhiteSpace(result.Role))
         {
             throw new AuthException(AuthFailure.UnexpectedResponse);
         }
 
         var avatar = Uri.TryCreate(result.Avatar, UriKind.Absolute, out var uri)
             && uri.Scheme == Uri.UriSchemeHttps ? uri : null;
+
         return new UserProfile(result.Id, result.Email, result.Name, result.Role, avatar);
     }
 

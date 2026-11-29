@@ -23,10 +23,14 @@ public sealed class AvatarLoader : IDisposable
         {
             var bytes = await http.GetByteArrayAsync(uri, cancellationToken).ConfigureAwait(false);
             using var image = new MemoryStream(bytes);
+
             return Bitmap.DecodeToWidth(image, 144);
         }
-        catch (Exception exception) when (exception is HttpRequestException or OperationCanceledException
-                                              or IOException or ArgumentException or InvalidOperationException)
+        catch (Exception exception) when (exception is HttpRequestException or
+        OperationCanceledException or
+        IOException or
+        ArgumentException or
+        InvalidOperationException)
         {
             return null;
         }
