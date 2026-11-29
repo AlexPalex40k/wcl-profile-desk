@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="DeskBackground" Color="#202020" />
+    <SolidColorBrush x:Key="DeskSurface" Color="#2A2A2A" />
+    <SolidColorBrush x:Key="DeskStroke" Color="#414141" />
+    <SolidColorBrush x:Key="DeskMuted" Color="#C4C7CD" />
+    <SolidColorBrush x:Key="DeskAccentSurface" Color="#223748" />
+    <SolidColorBrush x:Key="DeskAccentInk" Color="#A6D6FF" />
+    <SolidColorBrush x:Key="DeskError" Color="#FFB4AB" />
+</ResourceDictionary>

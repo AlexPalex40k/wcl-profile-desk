@@ -6,27 +6,8 @@
   <Application.Resources>
     <ResourceDictionary>
       <presentation:ThemeVariantConverter x:Key="ThemeVariant" />
-      <ResourceDictionary.ThemeDictionaries>
-        <ResourceDictionary x:Key="Light">
-          <SolidColorBrush x:Key="DeskBackground" Color="#F3F3F3" />
-          <SolidColorBrush x:Key="DeskSurface" Color="#FFFFFF" />
-          <SolidColorBrush x:Key="DeskStroke" Color="#DDDDDD" />
-          <SolidColorBrush x:Key="DeskMuted" Color="#535861" />
-          <SolidColorBrush x:Key="DeskAccentSurface" Color="#E8F2FC" />
-          <SolidColorBrush x:Key="DeskAccentInk" Color="#005A9E" />
-          <SolidColorBrush x:Key="DeskError" Color="#A4262C" />
-        </ResourceDictionary>
-        <ResourceDictionary x:Key="Dark">
-          <SolidColorBrush x:Key="DeskBackground" Color="#202020" />
-          <SolidColorBrush x:Key="DeskSurface" Color="#2A2A2A" />
-          <SolidColorBrush x:Key="DeskStroke" Color="#414141" />
-          <SolidColorBrush x:Key="DeskMuted" Color="#C4C7CD" />
-          <SolidColorBrush x:Key="DeskAccentSurface" Color="#223748" />
-          <SolidColorBrush x:Key="DeskAccentInk" Color="#A6D6FF" />
-          <SolidColorBrush x:Key="DeskError" Color="#FFB4AB" />
-        </ResourceDictionary>
-      </ResourceDictionary.ThemeDictionaries>
       <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://ProfileDesk/Themes/Palette.axaml" />
         <ResourceInclude Source="avares://ProfileDesk/Views/ProfileView.axaml" />
         <ResourceInclude Source="avares://ProfileDesk/Views/AboutView.axaml" />
         <ResourceInclude Source="avares://ProfileDesk/Views/AuthView.axaml" />
@@ -40,31 +21,6 @@
         <ColorPaletteResources x:Key="Dark" Accent="#0067B8" />
       </FluentTheme.Palettes>
     </FluentTheme>
-    <Style Selector="ListBox.sectionNav ListBoxItem">
-      <Setter Property="CornerRadius" Value="6" />
-    </Style>
-    <Style Selector="Border.card">
-      <Setter Property="Background" Value="{DynamicResource DeskSurface}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource DeskStroke}" />
-      <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="CornerRadius" Value="12" />
-      <Setter Property="Padding" Value="24" />
-    </Style>
-    <Style Selector="TextBlock.muted">
-      <Setter Property="Foreground" Value="{DynamicResource DeskMuted}" />
-      <Setter Property="TextWrapping" Value="Wrap" />
-    </Style>
-    <Style Selector="TextBlock.heading">
-      <Setter Property="FontSize" Value="26" />
-      <Setter Property="FontWeight" Value="SemiBold" />
-      <Setter Property="TextWrapping" Value="Wrap" />
-    </Style>
-    <Style Selector="TextBlock.label">
-      <Setter Property="FontWeight" Value="SemiBold" />
-    </Style>
-    <Style Selector="TextBlock.error">
-      <Setter Property="Foreground" Value="{DynamicResource DeskError}" />
-      <Setter Property="TextWrapping" Value="Wrap" />
-    </Style>
+    <StyleInclude Source="avares://ProfileDesk/Styles/AppStyles.axaml" />
   </Application.Styles>
 </Application>

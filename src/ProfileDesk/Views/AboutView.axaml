@@ -1,18 +1,39 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:vm="using:ProfileDesk.ViewModels">
-  <DataTemplate x:Key="AboutPage" x:DataType="vm:AboutViewModel">
-    <Border Classes="card" VerticalAlignment="Top">
-      <StackPanel Spacing="12">
-        <TextBlock Classes="heading" Text="{Binding Preferences.Text.About}" />
-        <TextBlock Text="{Binding Preferences.Text.DeveloperName}" FontSize="18" FontWeight="SemiBold" Margin="0,7,0,0" />
-        <TextBlock Classes="muted" Text="{Binding Preferences.Text.Specialization}" />
-        <TextBlock Text="{Binding Preferences.Text.ProjectDescription}" TextWrapping="Wrap" />
-        <StackPanel Spacing="2" Margin="0,6,0,0">
-          <HyperlinkButton Content="GitHub" NavigateUri="{x:Static vm:AboutViewModel.GitHub}" />
-          <HyperlinkButton Content="{x:Static vm:AboutViewModel.Email}" NavigateUri="{x:Static vm:AboutViewModel.EmailLink}" />
-        </StackPanel>
-      </StackPanel>
-    </Border>
-  </DataTemplate>
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:ProfileDesk.ViewModels">
+    <DataTemplate
+        x:Key="AboutPage"
+        x:DataType="vm:AboutViewModel">
+        <Border
+            VerticalAlignment="Top"
+            Classes="card">
+            <StackPanel Spacing="12">
+                <TextBlock
+                    Classes="heading"
+                    Text="{Binding Preferences.Text.About}" />
+                <TextBlock
+                    Margin="0,7,0,0"
+                    FontSize="18"
+                    FontWeight="SemiBold"
+                    Text="{Binding Preferences.Text.DeveloperName}" />
+                <TextBlock
+                    Classes="muted"
+                    Text="{Binding Preferences.Text.Specialization}" />
+                <TextBlock
+                    Text="{Binding Preferences.Text.ProjectDescription}"
+                    TextWrapping="Wrap" />
+                <StackPanel
+                    Margin="0,6,0,0"
+                    Spacing="2">
+                    <HyperlinkButton
+                        Content="GitHub"
+                        NavigateUri="{x:Static vm:AboutViewModel.GitHub}" />
+                    <HyperlinkButton
+                        Content="{x:Static vm:AboutViewModel.Email}"
+                        NavigateUri="{x:Static vm:AboutViewModel.EmailLink}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </DataTemplate>
 </ResourceDictionary>
