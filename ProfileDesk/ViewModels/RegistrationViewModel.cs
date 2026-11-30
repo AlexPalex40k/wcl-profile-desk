@@ -18,8 +18,11 @@ public sealed partial class RegistrationViewModel(UiPreferences preferences, Aut
 
     public event EventHandler? CloseRequested;
 
-    [ObservableProperty] private string name = string.Empty;
-    [ObservableProperty] private bool accountCreated;
+    [ObservableProperty]
+    private string name = string.Empty;
+
+    [ObservableProperty]
+    private bool accountCreated;
 
     [RelayCommand]
     private async Task SubmitAsync(CancellationToken cancellationToken)

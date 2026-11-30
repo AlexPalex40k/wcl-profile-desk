@@ -24,5 +24,4 @@ public sealed partial class MainViewModel : ObservableObject
 
     [ObservableProperty]
     private NavigationItem selectedSection;
-
 }

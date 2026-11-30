@@ -25,7 +25,8 @@ public sealed partial class ProfileViewModel : ObservableObject, IDisposable
     public UiPreferences Preferences { get; }
     public AuthSession Session { get; }
 
-    [ObservableProperty] private Bitmap? avatar;
+    [ObservableProperty]
+    private Bitmap? avatar;
 
     private void OnSessionChanged(object? sender, PropertyChangedEventArgs args)
     {

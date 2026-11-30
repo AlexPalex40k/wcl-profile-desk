@@ -4,8 +4,6 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
-using ProfileDesk.Authentication;
-using ProfileDesk.Presentation;
 using ProfileDesk.ViewModels;
 
 namespace ProfileDesk;
@@ -38,21 +36,7 @@ public sealed partial class App : Application
     internal (Window Window, ServiceProvider Services) CreateMainWindow(Func<HttpClient> createAuthHttpClient)
     {
         var window = (Window)AvaloniaXamlLoader.Load(new Uri("avares://ProfileDesk/Views/MainView.axaml"));
-        var services = new ServiceCollection()
-            .AddSingleton(new UiPreferences { IsDark = ActualThemeVariant == ThemeVariant.Dark })
-            .AddSingleton(_ => createAuthHttpClient())
-            .AddSingleton<IAuthApiClient, AuthApiClient>()
-            .AddSingleton<AuthSession>()
-            .AddSingleton<AuthService>()
-            .AddSingleton<AvatarLoader>()
-            .AddSingleton<IRegistrationDialog>(provider => new RegistrationDialog(
-                () => window,
-                () => ActivatorUtilities.CreateInstance<RegistrationViewModel>(provider)))
-            .AddSingleton<AuthViewModel>()
-            .AddSingleton<ProfileViewModel>()
-            .AddSingleton<AboutViewModel>()
-            .AddSingleton<MainViewModel>()
-            .BuildServiceProvider();
+        var services = Modules.CreateServices(window, ActualThemeVariant == ThemeVariant.Dark, createAuthHttpClient);
 
         window.DataContext = services.GetRequiredService<MainViewModel>();
         return (window, services);

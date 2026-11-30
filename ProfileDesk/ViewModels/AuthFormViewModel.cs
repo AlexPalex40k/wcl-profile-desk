@@ -22,9 +22,14 @@ public abstract partial class AuthFormViewModel : ObservableObject, IDisposable
     public bool HasError => errorText is not null;
     public string? Error => errorText?.Invoke(Preferences.Text);
 
-    [ObservableProperty] private string email = string.Empty;
-    [ObservableProperty] private string password = string.Empty;
-    [ObservableProperty] private bool isBusy;
+    [ObservableProperty]
+    private string email = string.Empty;
+
+    [ObservableProperty]
+    private string password = string.Empty;
+
+    [ObservableProperty]
+    private bool isBusy;
 
     protected bool TryGetEmail(out string address)
     {
