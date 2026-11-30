@@ -1,4 +1,4 @@
-namespace ProfileDesk.Presentation;
+namespace ProfileDesk.Contracts;
 
 /// <summary>Lets the account panel open registration without depending on an Avalonia window.</summary>
 public interface IRegistrationDialog

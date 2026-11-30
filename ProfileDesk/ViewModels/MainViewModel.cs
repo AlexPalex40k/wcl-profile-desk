@@ -1,10 +1,11 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using ProfileDesk.Contracts;
 using ProfileDesk.Presentation;
 
 namespace ProfileDesk.ViewModels;
 
 /// <summary>Holds the main window's navigation, appearance settings, and account panel.</summary>
-public sealed partial class MainViewModel : ObservableObject
+public sealed partial class MainViewModel : ObservableObject, IMainViewModel
 {
     /// <summary>Creates the navigation sections and selects the profile page by default.</summary>
     public MainViewModel(UiPreferences preferences, ProfileViewModel profile, AboutViewModel about, AuthViewModel auth)
@@ -12,8 +13,8 @@ public sealed partial class MainViewModel : ObservableObject
         Preferences = preferences;
         Auth = auth;
         Sections = [
-            new(preferences, text => text.Profile, profile),
-            new(preferences, text => text.About, about)
+            new(profile, text => text.Profile),
+            new(about, text => text.About)
         ];
         selectedSection = Sections[0];
     }

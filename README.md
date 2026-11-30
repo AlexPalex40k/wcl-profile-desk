@@ -28,6 +28,7 @@ The desktop UI was verified on Windows. The project targets `net10.0` and uses A
 - **Views** are XAML windows and data templates with compiled bindings. Section navigation uses the view model's selected item. The registration dialog service owns window creation and modality.
 - **ViewModels** expose CommunityToolkit properties and asynchronous commands. They validate forms, expose progress and localized errors, and use the shared session to update the sign-in panel and profile page.
 - **Models** contains the user profile and session token types shared by the authentication code.
+- **Contracts** contains the interfaces for the main window, navigation sections, authentication API, and registration dialog.
 - **Authentication** separates the typed HTTP client from the sign-in and sign-out workflow. Sign-in loads `/me` before publishing the session. Registration invokes the same sign-in flow, and a retry after a sign-in failure skips the completed registration. Local sign-out clears the in-memory state immediately and reports a remote revocation failure separately.
 - **Localization** stores English and Russian strings in separate `.resx` files. `UiText` exposes them to the bindings for the selected language.
 - **Themes** uses separate resource dictionaries for the light and dark palettes. **Styles** contains rules shared by the views.

@@ -4,7 +4,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
-using ProfileDesk.ViewModels;
+using ProfileDesk.Contracts;
 
 namespace ProfileDesk;
 
@@ -38,7 +38,7 @@ public sealed partial class App : Application
         var window = (Window)AvaloniaXamlLoader.Load(new Uri("avares://ProfileDesk/Views/MainView.axaml"));
         var services = Modules.CreateServices(window, ActualThemeVariant == ThemeVariant.Dark, createAuthHttpClient);
 
-        window.DataContext = services.GetRequiredService<MainViewModel>();
+        window.DataContext = services.GetRequiredService<IMainViewModel>();
         return (window, services);
     }
 

@@ -1,3 +1,5 @@
+using ProfileDesk.Contracts;
+
 namespace ProfileDesk.Authentication;
 
 /// <summary>Coordinates the authentication API and local session state for the application.</summary>

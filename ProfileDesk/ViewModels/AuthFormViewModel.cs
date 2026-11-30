@@ -34,8 +34,9 @@ public abstract partial class AuthFormViewModel : ObservableObject, IDisposable
     protected bool TryGetEmail(out string address)
     {
         address = Email.Trim();
-        if (address.Length <= MaxEmailAddressLength && MailAddress.TryCreate(address, out var parsed)
-            && string.Equals(parsed.Address, address, StringComparison.Ordinal))
+        if (address.Length <= MaxEmailAddressLength &&
+            MailAddress.TryCreate(address, out var parsed) &&
+            string.Equals(parsed.Address, address, StringComparison.Ordinal))
         {
             return true;
         }

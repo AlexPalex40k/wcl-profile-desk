@@ -1,6 +1,7 @@
 using Avalonia.Controls;
 using Microsoft.Extensions.DependencyInjection;
 using ProfileDesk.Authentication;
+using ProfileDesk.Contracts;
 using ProfileDesk.Presentation;
 using ProfileDesk.ViewModels;
 
@@ -25,7 +26,7 @@ internal static class Modules
             .AddSingleton<AuthViewModel>()
             .AddSingleton<ProfileViewModel>()
             .AddSingleton<AboutViewModel>()
-            .AddSingleton<MainViewModel>()
+            .AddSingleton<IMainViewModel, MainViewModel>()
             .BuildServiceProvider();
     }
 }

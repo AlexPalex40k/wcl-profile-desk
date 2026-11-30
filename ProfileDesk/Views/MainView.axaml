@@ -1,13 +1,14 @@
 <Window
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:contracts="using:ProfileDesk.Contracts"
     xmlns:vm="using:ProfileDesk.ViewModels"
     Title="Profile Desk"
     Width="1000"
     Height="575"
     MinWidth="820"
     MinHeight="490"
-    x:DataType="vm:MainViewModel"
+    x:DataType="contracts:IMainViewModel"
     Background="{DynamicResource DeskBackground}"
     RequestedThemeVariant="{Binding Preferences.IsDark, Converter={StaticResource ThemeVariant}}"
     WindowStartupLocation="CenterScreen">

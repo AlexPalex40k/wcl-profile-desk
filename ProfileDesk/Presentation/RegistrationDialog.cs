@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
+using ProfileDesk.Contracts;
 using ProfileDesk.ViewModels;
 
 namespace ProfileDesk.Presentation;

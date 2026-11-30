@@ -1,6 +1,6 @@
 using ProfileDesk.Models;
 
-namespace ProfileDesk.Authentication;
+namespace ProfileDesk.Contracts;
 
 /// <summary>Defines the requests the application makes to the authentication API.</summary>
 public interface IAuthApiClient

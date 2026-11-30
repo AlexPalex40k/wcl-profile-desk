@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.Input;
 using ProfileDesk.Authentication;
+using ProfileDesk.Contracts;
 using ProfileDesk.Presentation;
 
 namespace ProfileDesk.ViewModels;

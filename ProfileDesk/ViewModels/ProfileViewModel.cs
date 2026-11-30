@@ -2,12 +2,13 @@ using System.ComponentModel;
 using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using ProfileDesk.Authentication;
+using ProfileDesk.Contracts;
 using ProfileDesk.Presentation;
 
 namespace ProfileDesk.ViewModels;
 
 /// <summary>Provides the signed-in profile and keeps its avatar in sync with session changes.</summary>
-public sealed partial class ProfileViewModel : ObservableObject, IDisposable
+public sealed partial class ProfileViewModel : ObservableObject, ISectionViewModel, IDisposable
 {
     private readonly AvatarLoader avatarLoader;
     private CancellationTokenSource? avatarRequest;
