@@ -9,7 +9,7 @@ Profile Desk is a .NET 10 desktop app built with Avalonia. It demonstrates REST 
 Install the .NET 10 SDK, then run these commands from the repository root:
 
 ```sh
-dotnet run --project src/ProfileDesk
+dotnet run --project ProfileDesk
 dotnet test ProfileDesk.slnx
 ```
 

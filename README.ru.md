@@ -9,7 +9,7 @@ Profile Desk — десктопное приложение на .NET 10 и Avalo
 Установите .NET 10 SDK и выполните команды из корня репозитория:
 
 ```sh
-dotnet run --project src/ProfileDesk
+dotnet run --project ProfileDesk
 dotnet test ProfileDesk.slnx
 ```
 
