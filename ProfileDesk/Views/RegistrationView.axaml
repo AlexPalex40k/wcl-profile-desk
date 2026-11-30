@@ -1,0 +1,88 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:ProfileDesk.ViewModels"
+    Title="{Binding Preferences.Text.CreateAccount}"
+    Width="460"
+    x:DataType="vm:RegistrationViewModel"
+    Background="{DynamicResource DeskBackground}"
+    CanResize="False"
+    RequestedThemeVariant="{Binding Preferences.IsDark, Converter={StaticResource ThemeVariant}}"
+    ShowInTaskbar="False"
+    SizeToContent="Height"
+    WindowStartupLocation="CenterOwner">
+    <Border
+        Margin="20"
+        Classes="card">
+        <StackPanel Spacing="15">
+            <TextBlock
+                Classes="heading"
+                Text="{Binding Preferences.Text.CreateAccount}" />
+            <StackPanel
+                IsEnabled="{Binding !IsBusy}"
+                Spacing="12">
+                <StackPanel
+                    IsEnabled="{Binding !AccountCreated}"
+                    Spacing="5">
+                    <TextBlock
+                        Classes="label"
+                        Text="{Binding Preferences.Text.Name}" />
+                    <TextBox
+                        AutomationProperties.Name="{Binding Preferences.Text.Name}"
+                        MaxLength="{Binding NameLengthLimit}"
+                        Text="{Binding Name}" />
+                </StackPanel>
+                <StackPanel
+                    IsEnabled="{Binding !AccountCreated}"
+                    Spacing="5">
+                    <TextBlock
+                        Classes="label"
+                        Text="{Binding Preferences.Text.Email}" />
+                    <TextBox
+                        AutomationProperties.Name="{Binding Preferences.Text.Email}"
+                        Text="{Binding Email}" />
+                </StackPanel>
+                <StackPanel Spacing="5">
+                    <TextBlock
+                        Classes="label"
+                        Text="{Binding Preferences.Text.Password}" />
+                    <TextBox
+                        AutomationProperties.Name="{Binding Preferences.Text.Password}"
+                        PasswordChar="●"
+                        Text="{Binding Password}" />
+                </StackPanel>
+            </StackPanel>
+            <ProgressBar
+                AutomationProperties.Name="{Binding Preferences.Text.Working}"
+                IsIndeterminate="True"
+                IsVisible="{Binding IsBusy}" />
+            <TextBlock
+                AutomationProperties.LiveSetting="Polite"
+                Classes="error"
+                IsVisible="{Binding HasError}"
+                Text="{Binding Error}" />
+            <StackPanel
+                HorizontalAlignment="Right"
+                IsEnabled="{Binding !IsBusy}"
+                Orientation="Horizontal"
+                Spacing="8">
+                <Button
+                    Command="{Binding CancelCommand}"
+                    Content="{Binding Preferences.Text.Cancel}"
+                    IsCancel="True" />
+                <Button
+                    Classes="accent"
+                    Command="{Binding SubmitCommand}"
+                    Content="{Binding Preferences.Text.CreateAccount}"
+                    IsDefault="True"
+                    IsVisible="{Binding !AccountCreated}" />
+                <Button
+                    Classes="accent"
+                    Command="{Binding SubmitCommand}"
+                    Content="{Binding Preferences.Text.SignIn}"
+                    IsDefault="True"
+                    IsVisible="{Binding AccountCreated}" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

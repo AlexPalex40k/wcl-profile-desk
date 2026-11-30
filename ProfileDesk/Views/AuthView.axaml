@@ -1,0 +1,79 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:ProfileDesk.ViewModels">
+    <DataTemplate
+        x:Key="AuthPanel"
+        x:DataType="vm:AuthViewModel">
+        <Border Classes="card">
+            <StackPanel Spacing="16">
+                <TextBlock
+                    FontSize="19"
+                    FontWeight="SemiBold"
+                    Text="{Binding Preferences.Text.Account}" />
+                <StackPanel
+                    IsEnabled="{Binding !IsBusy}"
+                    IsVisible="{Binding !Session.IsAuthenticated}"
+                    Spacing="12">
+                    <StackPanel Spacing="5">
+                        <TextBlock
+                            Classes="label"
+                            Text="{Binding Preferences.Text.Email}" />
+                        <TextBox
+                            AutomationProperties.Name="{Binding Preferences.Text.Email}"
+                            Text="{Binding Email}" />
+                    </StackPanel>
+                    <StackPanel Spacing="5">
+                        <TextBlock
+                            Classes="label"
+                            Text="{Binding Preferences.Text.Password}" />
+                        <TextBox
+                            AutomationProperties.Name="{Binding Preferences.Text.Password}"
+                            PasswordChar="●"
+                            Text="{Binding Password}" />
+                    </StackPanel>
+                    <Button
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Classes="accent"
+                        Command="{Binding SignInCommand}"
+                        Content="{Binding Preferences.Text.SignIn}"
+                        IsDefault="True" />
+                    <Button
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Command="{Binding OpenRegistrationCommand}"
+                        Content="{Binding Preferences.Text.CreateAccount}" />
+                </StackPanel>
+                <StackPanel
+                    IsEnabled="{Binding !IsBusy}"
+                    IsVisible="{Binding Session.IsAuthenticated}"
+                    Spacing="12">
+                    <TextBlock
+                        Classes="muted"
+                        Text="{Binding Preferences.Text.SignedIn}" />
+                    <Button
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Command="{Binding SignOutCommand}"
+                        Content="{Binding Preferences.Text.SignOut}" />
+                </StackPanel>
+                <StackPanel
+                    IsVisible="{Binding IsBusy}"
+                    Spacing="6">
+                    <ProgressBar
+                        AutomationProperties.Name="{Binding Preferences.Text.Working}"
+                        IsIndeterminate="True" />
+                    <TextBlock
+                        Classes="muted"
+                        Text="{Binding Preferences.Text.Working}" />
+                </StackPanel>
+                <TextBlock
+                    AutomationProperties.LiveSetting="Polite"
+                    Classes="error"
+                    IsVisible="{Binding HasError}"
+                    Text="{Binding Error}" />
+            </StackPanel>
+        </Border>
+    </DataTemplate>
+</ResourceDictionary>

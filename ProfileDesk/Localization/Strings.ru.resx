@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Profile" xml:space="preserve">
+    <value>Профиль</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>О разработчике</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Тёмная тема</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Профиль вашего аккаунта</value>
+  </data>
+  <data name="ProfilePrompt" xml:space="preserve">
+    <value>Войдите или создайте аккаунт, чтобы увидеть свой профиль.</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>Аккаунт</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Электронная почта</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Роль</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Пароль</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>Войти</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Создать аккаунт</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Выйти</value>
+  </data>
+  <data name="SignedIn" xml:space="preserve">
+    <value>Вход выполнен</value>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>Подождите…</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>Укажите корректный адрес электронной почты.</value>
+  </data>
+  <data name="PasswordRequired" xml:space="preserve">
+    <value>Введите пароль.</value>
+  </data>
+  <data name="InvalidName" xml:space="preserve">
+    <value>Введите имя длиной от 1 до {0} символов.</value>
+  </data>
+  <data name="InvalidPassword" xml:space="preserve">
+    <value>Пароль должен содержать не менее {0} символов.</value>
+  </data>
+  <data name="RegistrationSignInFailed" xml:space="preserve">
+    <value>Регистрация прошла. Вы можете повторить вход.</value>
+  </data>
+  <data name="LogoutNotRevoked" xml:space="preserve">
+    <value>На этом устройстве выполнен выход. API не подтвердил завершение сессии.</value>
+  </data>
+  <data name="SharedDemoProfile" xml:space="preserve">
+    <value>Вы просматриваете демонстрационный профиль.</value>
+  </data>
+  <data name="DeveloperName" xml:space="preserve">
+    <value>Александр Пахотин</value>
+  </data>
+  <data name="Specialization" xml:space="preserve">
+    <value>.NET-разработчик</value>
+  </data>
+  <data name="ProjectDescription" xml:space="preserve">
+    <value>Profile Desk — десктопное приложение на Avalonia для входа, регистрации и просмотра профиля.</value>
+  </data>
+  <data name="AuthErrorInvalidInput" xml:space="preserve">
+    <value>Проверьте введённые данные.</value>
+  </data>
+  <data name="AuthErrorUnauthorized" xml:space="preserve">
+    <value>API отклонил авторизацию.</value>
+  </data>
+  <data name="AuthErrorConflict" xml:space="preserve">
+    <value>Аккаунт с этой почтой уже существует.</value>
+  </data>
+  <data name="AuthErrorRateLimited" xml:space="preserve">
+    <value>Слишком много запросов. Попробуйте чуть позже.</value>
+  </data>
+  <data name="AuthErrorServiceUnavailable" xml:space="preserve">
+    <value>API временно недоступен.</value>
+  </data>
+  <data name="AuthErrorNetwork" xml:space="preserve">
+    <value>Проверьте подключение к сети и повторите попытку.</value>
+  </data>
+  <data name="AuthErrorTimeout" xml:space="preserve">
+    <value>Время ожидания запроса истекло. Попробуйте ещё раз.</value>
+  </data>
+  <data name="AuthErrorUnexpectedResponse" xml:space="preserve">
+    <value>API вернул неожиданный ответ.</value>
+  </data>
+</root>

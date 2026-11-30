@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Dark mode</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Your account profile</value>
+  </data>
+  <data name="ProfilePrompt" xml:space="preserve">
+    <value>Sign in or create an account to see your profile.</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="SignedIn" xml:space="preserve">
+    <value>Signed in</value>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>Please wait…</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>Enter a valid email address.</value>
+  </data>
+  <data name="PasswordRequired" xml:space="preserve">
+    <value>Enter your password.</value>
+  </data>
+  <data name="InvalidName" xml:space="preserve">
+    <value>Enter a name of 1–{0} characters.</value>
+  </data>
+  <data name="InvalidPassword" xml:space="preserve">
+    <value>Use at least {0} characters for the password.</value>
+  </data>
+  <data name="RegistrationSignInFailed" xml:space="preserve">
+    <value>Registration succeeded. You can retry signing in.</value>
+  </data>
+  <data name="LogoutNotRevoked" xml:space="preserve">
+    <value>You are signed out on this device. The API could not confirm that the session was revoked.</value>
+  </data>
+  <data name="SharedDemoProfile" xml:space="preserve">
+    <value>You're viewing a demo profile.</value>
+  </data>
+  <data name="DeveloperName" xml:space="preserve">
+    <value>Alexander Pakhotin</value>
+  </data>
+  <data name="Specialization" xml:space="preserve">
+    <value>.NET Developer</value>
+  </data>
+  <data name="ProjectDescription" xml:space="preserve">
+    <value>Profile Desk is an Avalonia desktop app for signing in, registering and viewing an account profile.</value>
+  </data>
+  <data name="AuthErrorInvalidInput" xml:space="preserve">
+    <value>Check the information you entered.</value>
+  </data>
+  <data name="AuthErrorUnauthorized" xml:space="preserve">
+    <value>The API declined authorization.</value>
+  </data>
+  <data name="AuthErrorConflict" xml:space="preserve">
+    <value>An account with this email already exists.</value>
+  </data>
+  <data name="AuthErrorRateLimited" xml:space="preserve">
+    <value>Too many requests. Try again shortly.</value>
+  </data>
+  <data name="AuthErrorServiceUnavailable" xml:space="preserve">
+    <value>The API is temporarily unavailable.</value>
+  </data>
+  <data name="AuthErrorNetwork" xml:space="preserve">
+    <value>Check your connection and try again.</value>
+  </data>
+  <data name="AuthErrorTimeout" xml:space="preserve">
+    <value>The request timed out. Try again.</value>
+  </data>
+  <data name="AuthErrorUnexpectedResponse" xml:space="preserve">
+    <value>The API returned an unexpected response.</value>
+  </data>
+</root>

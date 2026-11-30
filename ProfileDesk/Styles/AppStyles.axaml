@@ -1,0 +1,25 @@
+<Styles xmlns="https://github.com/avaloniaui">
+    <Style Selector="Border.card">
+        <Setter Property="Background" Value="{DynamicResource DeskSurface}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource DeskStroke}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="24" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+        <Setter Property="Foreground" Value="{DynamicResource DeskMuted}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.heading">
+        <Setter Property="FontSize" Value="26" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.label">
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.error">
+        <Setter Property="Foreground" Value="{DynamicResource DeskError}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+</Styles>

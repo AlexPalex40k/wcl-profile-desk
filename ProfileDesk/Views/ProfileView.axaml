@@ -1,0 +1,102 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:ProfileDesk.ViewModels">
+    <DataTemplate
+        x:Key="ProfilePage"
+        x:DataType="vm:ProfileViewModel">
+        <Border
+            VerticalAlignment="Top"
+            Classes="card">
+            <StackPanel Spacing="18">
+                <StackPanel
+                    IsVisible="{Binding !Session.IsAuthenticated}"
+                    Spacing="9">
+                    <TextBlock
+                        Classes="heading"
+                        Text="{Binding Preferences.Text.Welcome}" />
+                    <TextBlock
+                        Classes="muted"
+                        Text="{Binding Preferences.Text.ProfilePrompt}" />
+                </StackPanel>
+                <StackPanel
+                    IsVisible="{Binding Session.IsAuthenticated}"
+                    Spacing="16">
+                    <StackPanel
+                        Orientation="Horizontal"
+                        Spacing="14">
+                        <Panel
+                            Width="58"
+                            Height="58">
+                            <Border
+                                Background="{DynamicResource DeskAccentSurface}"
+                                CornerRadius="29">
+                                <Path
+                                    Width="27"
+                                    Height="27"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Data="M6,8 A4,4 0 1 1 14,8 A4,4 0 1 1 6,8 M3,19 C3,12 17,12 17,19"
+                                    Stretch="Uniform"
+                                    Stroke="{DynamicResource DeskAccentInk}"
+                                    StrokeThickness="1.65" />
+                            </Border>
+                            <Ellipse>
+                                <Ellipse.Fill>
+                                    <ImageBrush
+                                        Source="{Binding Avatar}"
+                                        Stretch="UniformToFill" />
+                                </Ellipse.Fill>
+                            </Ellipse>
+                        </Panel>
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            Classes="heading"
+                            Text="{Binding Session.User.Name}" />
+                    </StackPanel>
+                    <Border
+                        Padding="12"
+                        Background="{DynamicResource DeskAccentSurface}"
+                        CornerRadius="6"
+                        IsVisible="{Binding Session.IsDemoProfile}">
+                        <TextBlock
+                            Foreground="{DynamicResource DeskAccentInk}"
+                            Text="{Binding Preferences.Text.SharedDemoProfile}"
+                            TextWrapping="Wrap" />
+                    </Border>
+                    <Grid
+                        ColumnDefinitions="Auto,*"
+                        ColumnSpacing="16"
+                        RowDefinitions="Auto,Auto,Auto"
+                        RowSpacing="10">
+                        <TextBlock
+                            Classes="muted"
+                            Text="ID" />
+                        <SelectableTextBlock
+                            Grid.Column="1"
+                            Text="{Binding Session.User.Id}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Grid.Row="1"
+                            Classes="muted"
+                            Text="{Binding Preferences.Text.Email}" />
+                        <SelectableTextBlock
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Text="{Binding Session.User.Email}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Grid.Row="2"
+                            Classes="muted"
+                            Text="{Binding Preferences.Text.Role}" />
+                        <SelectableTextBlock
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Text="{Binding Session.User.Role}"
+                            TextWrapping="Wrap" />
+                    </Grid>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </DataTemplate>
+</ResourceDictionary>
