@@ -16,9 +16,9 @@ public sealed class UiText(UiLanguage language)
 
     public string Profile => GetString(nameof(Profile));
     public string About => GetString(nameof(About));
-    public string Appearance => GetString(nameof(Appearance));
+    public string DarkMode => GetString(nameof(DarkMode));
     public string LanguageLabel => GetString(nameof(LanguageLabel));
-    public string Welcome => GetString(nameof(Welcome));
+    public string YourAccountProfile => GetString(nameof(YourAccountProfile));
     public string ProfilePrompt => GetString(nameof(ProfilePrompt));
     public string Account => GetString(nameof(Account));
     public string Email => GetString(nameof(Email));
@@ -36,6 +36,8 @@ public sealed class UiText(UiLanguage language)
     public string RegistrationSignInFailed => GetString(nameof(RegistrationSignInFailed));
     public string LogoutNotRevoked => GetString(nameof(LogoutNotRevoked));
     public string SharedDemoProfile => GetString(nameof(SharedDemoProfile));
+    public string AboutProject => GetString(nameof(AboutProject));
+    public string Developer => GetString(nameof(Developer));
     public string DeveloperName => GetString(nameof(DeveloperName));
     public string Specialization => GetString(nameof(Specialization));
     public string ProjectDescription => GetString(nameof(ProjectDescription));

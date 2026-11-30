@@ -65,10 +65,10 @@
                     Spacing="12">
                     <ToggleSwitch
                         MinWidth="140"
-                        AutomationProperties.Name="{Binding Preferences.Text.Appearance}"
+                        AutomationProperties.Name="{Binding Preferences.Text.DarkMode}"
                         IsChecked="{Binding Preferences.IsDark}"
-                        OffContent="{Binding Preferences.Text.Appearance}"
-                        OnContent="{Binding Preferences.Text.Appearance}" />
+                        OffContent="{Binding Preferences.Text.DarkMode}"
+                        OnContent="{Binding Preferences.Text.DarkMode}" />
                     <StackPanel
                         AutomationProperties.Name="{Binding Preferences.Text.LanguageLabel}"
                         Orientation="Horizontal"
