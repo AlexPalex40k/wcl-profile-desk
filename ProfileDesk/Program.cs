@@ -5,11 +5,32 @@ namespace ProfileDesk;
 /// <summary>Provides the platform-independent entry point for the desktop app.</summary>
 internal static class Program
 {
-    /// <summary>Starts Avalonia with platform detection and the classic desktop lifetime.</summary>
+    private const string SingleInstanceMutexName = "ProfileDesk.SingleInstance";
+
+    /// <summary>Starts the desktop app when no other instance is running for the current user.</summary>
     [STAThread]
     public static void Main(string[] args)
     {
-        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        var options = new NamedWaitHandleOptions
+        {
+            CurrentUserOnly = true,
+            CurrentSessionOnly = false
+        };
+
+        using var mutex = new Mutex(initiallyOwned: true, SingleInstanceMutexName, options, out var isFirstInstance);
+        if (!isFirstInstance)
+        {
+            return;
+        }
+
+        try
+        {
+            BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        }
+        finally
+        {
+            mutex.ReleaseMutex();
+        }
     }
 
     /// <summary>Creates the Avalonia builder for the desktop app and the IDE previewer.</summary>
