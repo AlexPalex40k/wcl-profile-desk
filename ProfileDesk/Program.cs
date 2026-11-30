@@ -9,6 +9,12 @@ internal static class Program
     [STAThread]
     public static void Main(string[] args)
     {
-        AppBuilder.Configure<App>().UsePlatformDetect().StartWithClassicDesktopLifetime(args);
+        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+    }
+
+    /// <summary>Creates the Avalonia builder for the desktop app and the IDE previewer.</summary>
+    public static AppBuilder BuildAvaloniaApp()
+    {
+        return AppBuilder.Configure<App>().UsePlatformDetect();
     }
 }
