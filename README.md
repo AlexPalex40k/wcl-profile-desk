@@ -17,17 +17,20 @@ The desktop UI was verified on Windows. The project targets `net10.0` and uses A
 
 ## Screenshots
 
-| Light · English | Dark · Russian |
+| Guest view · Light · English | Signed-in demo profile · Dark · Russian |
 | --- | --- |
-| ![English sign-in screen in the light theme](docs/screenshots/profile-light-en.jpg) | ![Russian sign-in screen in the dark theme](docs/screenshots/profile-dark-ru.jpg) |
+| ![English guest screen with the sign-in form in the light theme](docs/screenshots/profile-light-en.jpg) | ![Russian signed-in screen with a sample demo profile in the dark theme](docs/screenshots/profile-dark-ru.jpg) |
 
-![Registration dialog in the dark theme](docs/screenshots/registration-dark-ru.jpg)
+![Russian registration dialog in the dark theme](docs/screenshots/registration-dark-ru.jpg)
 
 ## Architecture
 
 - **Views** are XAML windows and data templates with compiled bindings. Section navigation uses the view model's selected item. The registration dialog service owns window creation and modality.
 - **ViewModels** expose CommunityToolkit properties and asynchronous commands. They validate forms, expose progress and localized errors, and use the shared session to update the sign-in panel and profile page.
+- **Models** contains the user profile and session token types shared by the authentication code.
 - **Authentication** separates the typed HTTP client from the sign-in and sign-out workflow. Sign-in loads `/me` before publishing the session. Registration invokes the same sign-in flow, and a retry after a sign-in failure skips the completed registration. Local sign-out clears the in-memory state immediately and reports a remote revocation failure separately.
+- **Localization** stores English and Russian strings in separate `.resx` files. `UiText` exposes them to the bindings for the selected language.
+- **Themes** uses separate resource dictionaries for the light and dark palettes. **Styles** contains rules shared by the views.
 - **App.cs** is the composition root. It wires dependencies once and disposes them when the desktop app exits. No view has a code-behind file.
 
 ## Mock API behavior
@@ -47,6 +50,11 @@ If you have a valid sandbox key, you can pass it through `PROFILE_DESK_DEMO_KEY`
 | Microsoft.NET.Test.Sdk, xunit, xunit.runner.visualstudio | Test discovery, assertions, and execution via `dotnet test` |
 | Avalonia.Headless.XUnit | Runs the compiled views and simulates user input without a desktop session |
 
-The tests cover navigation and translation, HTTP request shapes and error handling, session transitions, and the registration retry. The suite uses a stub HTTP transport and does not require a sandbox key or network service.
+## Tests
 
-A headless UI test clicks through registration, checks the profile after automatic sign-in, and signs out to the guest screen.
+The suite covers navigation, localization, HTTP requests and errors, and session transitions. Tests use a stub HTTP transport and run without a sandbox key or a live API.
+
+Two headless UI scenarios exercise the compiled Avalonia views.
+
+- Register, sign in automatically, verify the profile, and sign out to the guest screen.
+- Recover from a failed automatic sign-in after registration. Verify the error and retry action in the dialog, then sign in successfully without submitting registration again.

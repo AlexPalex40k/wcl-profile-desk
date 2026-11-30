@@ -82,7 +82,7 @@
     <value>You are signed out on this device. The API could not confirm that the session was revoked.</value>
   </data>
   <data name="SharedDemoProfile" xml:space="preserve">
-    <value>The API returned a shared demo profile. The details below belong to that profile.</value>
+    <value>You're viewing a demo profile.</value>
   </data>
   <data name="DeveloperName" xml:space="preserve">
     <value>Alexander Pakhotin</value>

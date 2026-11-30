@@ -82,7 +82,7 @@
     <value>На этом устройстве выполнен выход. API не подтвердил завершение сессии.</value>
   </data>
   <data name="SharedDemoProfile" xml:space="preserve">
-    <value>API вернул общий демонстрационный профиль. Ниже показаны его данные.</value>
+    <value>Вы просматриваете демонстрационный профиль.</value>
   </data>
   <data name="DeveloperName" xml:space="preserve">
     <value>Александр Пахотин</value>
