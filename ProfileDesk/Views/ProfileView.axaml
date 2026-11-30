@@ -14,7 +14,7 @@
                     Spacing="9">
                     <TextBlock
                         Classes="heading"
-                        Text="{Binding Preferences.Text.Welcome}" />
+                        Text="{Binding Preferences.Text.YourAccountProfile}" />
                     <TextBlock
                         Classes="muted"
                         Text="{Binding Preferences.Text.ProfilePrompt}" />

@@ -1,13 +1,14 @@
 <Window
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:contracts="using:ProfileDesk.Contracts"
     xmlns:vm="using:ProfileDesk.ViewModels"
     Title="Profile Desk"
     Width="1000"
     Height="575"
     MinWidth="820"
     MinHeight="490"
-    x:DataType="vm:MainViewModel"
+    x:DataType="contracts:IMainViewModel"
     Background="{DynamicResource DeskBackground}"
     RequestedThemeVariant="{Binding Preferences.IsDark, Converter={StaticResource ThemeVariant}}"
     WindowStartupLocation="CenterScreen">
@@ -64,10 +65,10 @@
                     Spacing="12">
                     <ToggleSwitch
                         MinWidth="140"
-                        AutomationProperties.Name="{Binding Preferences.Text.Appearance}"
+                        AutomationProperties.Name="{Binding Preferences.Text.DarkMode}"
                         IsChecked="{Binding Preferences.IsDark}"
-                        OffContent="{Binding Preferences.Text.Appearance}"
-                        OnContent="{Binding Preferences.Text.Appearance}" />
+                        OffContent="{Binding Preferences.Text.DarkMode}"
+                        OnContent="{Binding Preferences.Text.DarkMode}" />
                     <StackPanel
                         AutomationProperties.Name="{Binding Preferences.Text.LanguageLabel}"
                         Orientation="Horizontal"

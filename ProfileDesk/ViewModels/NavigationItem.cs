@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using ProfileDesk.Contracts;
 using ProfileDesk.Presentation;
 
 namespace ProfileDesk.ViewModels;
@@ -6,17 +7,15 @@ namespace ProfileDesk.ViewModels;
 /// <summary>Associates a page view model with a title that follows the selected language.</summary>
 public sealed class NavigationItem : ObservableObject
 {
-    private readonly UiPreferences preferences;
     private readonly Func<UiText, string> getTitle;
 
     /// <summary>Creates a navigation item and subscribes to language changes so its title stays current.</summary>
-    public NavigationItem(UiPreferences preferences, Func<UiText, string> getTitle, object page)
+    public NavigationItem(ISectionViewModel page, Func<UiText, string> getTitle)
     {
-        this.preferences = preferences;
         this.getTitle = getTitle;
         Page = page;
 
-        preferences.PropertyChanged += (_, args) =>
+        Page.Preferences.PropertyChanged += (_, args) =>
         {
             if (args.PropertyName == nameof(UiPreferences.Text))
             {
@@ -25,6 +24,6 @@ public sealed class NavigationItem : ObservableObject
         };
     }
 
-    public string Title => getTitle(preferences.Text);
-    public object Page { get; }
+    public string Title => getTitle(Page.Preferences.Text);
+    public ISectionViewModel Page { get; }
 }

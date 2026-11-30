@@ -39,7 +39,11 @@ public sealed class AuthApiClientTests
                 default:
                     throw new InvalidOperationException(request.RequestUri.AbsolutePath);
             }
-        })) { BaseAddress = new Uri("https://api.example.com/") };
+        }))
+        {
+            BaseAddress = new Uri("https://api.example.com/")
+        };
+
         var api = new AuthApiClient(http);
         var cancellationToken = TestContextToken;
 
@@ -61,7 +65,9 @@ public sealed class AuthApiClientTests
     {
         using var http = new HttpClient(new StubHandler((_, _) =>
             Task.FromResult(JsonResponse(status, """{"error":"example"}"""))))
-        { BaseAddress = new Uri("https://api.example.com/") };
+        { 
+            BaseAddress = new Uri("https://api.example.com/") 
+        };
         var api = new AuthApiClient(http);
 
         var failure = await Assert.ThrowsAsync<AuthException>(() => api.GetCurrentUserAsync("token", TestContextToken));
