@@ -17,11 +17,11 @@ The desktop UI was verified on Windows. The project targets `net10.0` and uses A
 
 ## Screenshots
 
-| Guest view · Light · English | Signed-in demo profile · Dark · Russian |
+| Guest view · Light | Signed-in demo profile · Dark |
 | --- | --- |
-| ![English guest screen with the sign-in form in the light theme](docs/screenshots/profile-light-en.jpg) | ![Russian signed-in screen with a sample demo profile in the dark theme](docs/screenshots/profile-dark-ru.jpg) |
+| ![Guest screen with the sign-in form in the light theme](docs/screenshots/profile-light-en.jpg) | ![Signed-in screen with a sample demo profile in the dark theme](docs/screenshots/profile-dark-ru.jpg) |
 
-![Russian registration dialog in the dark theme](docs/screenshots/registration-dark-ru.jpg)
+![Registration dialog in the dark theme](docs/screenshots/registration-dark-en.jpg)
 
 ## Architecture
 
