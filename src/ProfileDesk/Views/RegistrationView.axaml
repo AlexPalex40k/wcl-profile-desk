@@ -15,29 +15,9 @@
         Margin="20"
         Classes="card">
         <StackPanel Spacing="15">
-            <Grid
-                ColumnDefinitions="*,Auto"
-                ColumnSpacing="8">
-                <TextBlock
-                    Classes="heading"
-                    Text="{Binding Preferences.Text.CreateAccount}" />
-                <StackPanel
-                    Grid.Column="1"
-                    VerticalAlignment="Center"
-                    Orientation="Horizontal"
-                    Spacing="4">
-                    <Button
-                        AutomationProperties.Name="English"
-                        Classes.accent="{Binding Preferences.Text.IsEnglish}"
-                        Command="{Binding Preferences.UseEnglishCommand}"
-                        Content="EN" />
-                    <Button
-                        AutomationProperties.Name="Русский"
-                        Classes.accent="{Binding Preferences.Text.IsRussian}"
-                        Command="{Binding Preferences.UseRussianCommand}"
-                        Content="RU" />
-                </StackPanel>
-            </Grid>
+            <TextBlock
+                Classes="heading"
+                Text="{Binding Preferences.Text.CreateAccount}" />
             <StackPanel
                 IsEnabled="{Binding !IsBusy}"
                 Spacing="12">

@@ -1,3 +1,5 @@
+using ProfileDesk.Models;
+
 namespace ProfileDesk.Authentication;
 
 /// <summary>Defines the requests the application makes to the authentication API.</summary>

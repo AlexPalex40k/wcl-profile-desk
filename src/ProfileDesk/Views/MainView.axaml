@@ -18,14 +18,10 @@
     </Window.Styles>
     <Window.DataTemplates>
         <DataTemplate DataType="vm:ProfileViewModel">
-            <ContentControl
-                Content="{Binding}"
-                ContentTemplate="{StaticResource ProfilePage}" />
+            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource ProfilePage}" />
         </DataTemplate>
         <DataTemplate DataType="vm:AboutViewModel">
-            <ContentControl
-                Content="{Binding}"
-                ContentTemplate="{StaticResource AboutPage}" />
+            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource AboutPage}" />
         </DataTemplate>
     </Window.DataTemplates>
 
@@ -67,6 +63,7 @@
                     Orientation="Horizontal"
                     Spacing="12">
                     <ToggleSwitch
+                        MinWidth="140"
                         AutomationProperties.Name="{Binding Preferences.Text.Appearance}"
                         IsChecked="{Binding Preferences.IsDark}"
                         OffContent="{Binding Preferences.Text.Appearance}"
@@ -104,23 +101,17 @@
                 SelectedItem="{Binding SelectedSection}">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:NavigationItem">
-                        <TextBlock
-                            Margin="5,3"
-                            Text="{Binding Title}" />
+                        <TextBlock Margin="5,3" Text="{Binding Title}" />
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
-            <ScrollViewer
-                Grid.Column="1"
-                HorizontalScrollBarVisibility="Disabled">
+            <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Disabled">
                 <ContentControl
                     VerticalAlignment="Top"
                     HorizontalContentAlignment="Stretch"
                     Content="{Binding SelectedSection.Page}" />
             </ScrollViewer>
-            <ScrollViewer
-                Grid.Column="2"
-                HorizontalScrollBarVisibility="Disabled">
+            <ScrollViewer Grid.Column="2" HorizontalScrollBarVisibility="Disabled">
                 <ContentControl
                     VerticalAlignment="Top"
                     HorizontalContentAlignment="Stretch"

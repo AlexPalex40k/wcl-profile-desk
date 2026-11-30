@@ -1,4 +1,5 @@
 using ProfileDesk.Authentication;
+using ProfileDesk.Models;
 using ProfileDesk.Presentation;
 using ProfileDesk.ViewModels;
 using Xunit;
