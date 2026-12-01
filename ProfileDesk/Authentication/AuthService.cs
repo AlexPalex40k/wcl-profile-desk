@@ -1,4 +1,5 @@
 using ProfileDesk.Contracts;
+using ProfileDesk.Models;
 
 namespace ProfileDesk.Authentication;
 
@@ -15,7 +16,26 @@ public sealed class AuthService(IAuthApiClient api, AuthSession session)
     public async Task SignInAsync(string email, string password, CancellationToken cancellationToken)
     {
         var tokens = await api.LoginAsync(email, password, cancellationToken);
-        var user = await api.GetCurrentUserAsync(tokens.AccessToken, cancellationToken);
+        UserProfile user;
+        try
+        {
+            user = await api.GetCurrentUserAsync(tokens.AccessToken, cancellationToken);
+        }
+        catch
+        {
+            try
+            {
+                // Revoke the issued tokens even if the sign-in request was canceled.
+                await api.LogoutAsync(tokens, CancellationToken.None);
+            }
+            catch
+            {
+                // A revocation failure must not mask the original sign-in error.
+            }
+
+            throw;
+        }
+
         session.Start(tokens, user, email);
     }
 

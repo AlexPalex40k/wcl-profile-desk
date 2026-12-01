@@ -19,6 +19,7 @@ public abstract partial class AuthFormViewModel : ObservableObject, IDisposable
     }
 
     public UiPreferences Preferences { get; }
+    public int EmailLengthLimit => MaxEmailAddressLength;
     public bool HasError => errorText is not null;
     public string? Error => errorText?.Invoke(Preferences.Text);
 

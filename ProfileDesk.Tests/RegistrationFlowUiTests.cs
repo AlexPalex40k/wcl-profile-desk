@@ -26,6 +26,40 @@ public sealed class RegistrationFlowUiTests
     private const string TestRole = "reviewer";
     private static readonly TimeSpan UiCommandTimeout = TimeSpan.FromSeconds(5);
 
+    /// <summary>Signs in from the account panel and verifies the profile loaded from the API.</summary>
+    [AvaloniaFact]
+    public async Task SignInFromAccountPanelShowsTheProfile()
+    {
+        var handler = new AuthFlowHandler();
+        var (window, services) = CreateMainWindow(handler);
+        using var disposeServices = services;
+
+        try
+        {
+            window.Show();
+            AssertGuestView(window);
+            TypeInto(window, "Email", TestEmail);
+            TypeInto(window, "Password", TestPassword);
+
+            await ClickButtonAsync(window, "Sign in");
+            Dispatcher.UIThread.RunJobs();
+
+            Assert.Equal(new[] { "POST /api/auth/login", "GET /api/auth/me" }, handler.Requests);
+            var profile = VisibleText(window);
+            Assert.Contains(TestName, profile);
+            Assert.Contains(TestEmail, profile);
+            Assert.Contains(TestId, profile);
+            Assert.Contains(TestRole, profile);
+            Assert.DoesNotContain("Your account profile", profile);
+            Assert.DoesNotContain(VisibleControls<Button>(window), button => Equals(button.Content, "Sign in"));
+            Assert.Contains(VisibleControls<Button>(window), button => Equals(button.Content, "Sign out"));
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
     /// <summary>Registers from the dialog, verifies the automatically loaded profile, and signs out.</summary>
     [AvaloniaFact]
     public async Task RegistrationShowsTheProfileAndSignOutReturnsToGuest()
