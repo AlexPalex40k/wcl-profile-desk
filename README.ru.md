@@ -15,6 +15,16 @@ dotnet test ProfileDesk.slnx
 
 Интерфейс проверен в Windows. Проект использует `net10.0` и кроссплатформенную точку входа Avalonia для десктопных приложений.
 
+### Автономная сборка для Windows x64
+
+Выполните команду из корня репозитория на компьютере с .NET 10 SDK.
+
+```powershell
+dotnet publish .\ProfileDesk\ProfileDesk.csproj -c Release -r win-x64 --self-contained true
+```
+
+Перенесите папку `ProfileDesk/bin/Release/net10.0/win-x64/publish` целиком на другой компьютер и запустите `ProfileDesk.exe`. Среда .NET уже входит в сборку.
+
 ## Скриншоты
 
 | Гостевой экран · светлая тема | Демо-профиль после входа · тёмная тема |

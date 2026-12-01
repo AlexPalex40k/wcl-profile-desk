@@ -15,6 +15,16 @@ dotnet test ProfileDesk.slnx
 
 The desktop UI was verified on Windows. The project targets `net10.0` and uses Avalonia's cross-platform desktop entry point.
 
+### Self-contained build for Windows x64
+
+Run this command from the repository root on a computer with the .NET 10 SDK.
+
+```powershell
+dotnet publish .\ProfileDesk\ProfileDesk.csproj -c Release -r win-x64 --self-contained true
+```
+
+Copy the entire `ProfileDesk/bin/Release/net10.0/win-x64/publish` folder to the target computer and launch `ProfileDesk.exe`. The build includes the .NET runtime.
+
 ## Screenshots
 
 | Guest view · Light | Signed-in demo profile · Dark |
