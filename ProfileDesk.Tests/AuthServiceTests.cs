@@ -28,19 +28,42 @@ public sealed class AuthServiceTests
         Assert.Same(DemoUser, session.User);
     }
 
-    /// <summary>Verifies that a failed current-user request leaves the session signed out.</summary>
-    [Fact]
-    public async Task FailureToLoadProfileLeavesSessionSignedOut()
+    /// <summary>Verifies that a failed current-user request triggers revocation and preserves the original error.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task FailureToLoadProfileRevokesTokensAndLeavesSessionSignedOut(bool failLogout)
     {
         var session = new AuthSession();
-        var api = new FakeApi { FailProfile = true };
+        var api = new FakeApi { FailProfile = true, FailLogout = failLogout };
         var service = new AuthService(api, session);
 
-        await Assert.ThrowsAsync<AuthException>(() =>
+        var failure = await Assert.ThrowsAsync<AuthException>(() =>
             service.SignInAsync("requested@example.com", "password", CancellationToken.None));
 
+        Assert.Equal(AuthFailure.UnexpectedResponse, failure.Failure);
+        Assert.Equal(new[] { "login", "me", "logout" }, api.Calls);
         Assert.False(session.IsAuthenticated);
         Assert.Null(session.User);
+        Assert.Null(session.Tokens);
+    }
+
+    /// <summary>Verifies that canceling profile loading does not cancel token revocation.</summary>
+    [Fact]
+    public async Task CancellationWhileLoadingProfileStillRevokesTokens()
+    {
+        using var cancellation = new CancellationTokenSource();
+        var session = new AuthSession();
+        var api = new FakeApi { CancelDuringProfile = cancellation };
+        var service = new AuthService(api, session);
+
+        var failure = await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            service.SignInAsync("requested@example.com", "password", cancellation.Token));
+
+        Assert.Equal(cancellation.Token, failure.CancellationToken);
+        Assert.Equal(new[] { "login", "me", "logout" }, api.Calls);
+        Assert.False(session.IsAuthenticated);
+        Assert.Null(session.Tokens);
     }
 
     /// <summary>Verifies that a revocation failure does not restore the cleared local session.</summary>
@@ -137,6 +160,7 @@ public sealed class AuthServiceTests
         public bool FailProfile { get; init; }
         public bool FailLogout { get; init; }
         public bool FailLogin { get; set; }
+        public CancellationTokenSource? CancelDuringProfile { get; init; }
 
         /// <summary>Records a successful registration request.</summary>
         public Task RegisterAsync(string email, string name, string password, CancellationToken cancellationToken)
@@ -158,16 +182,24 @@ public sealed class AuthServiceTests
         public Task<UserProfile> GetCurrentUserAsync(string accessToken, CancellationToken cancellationToken)
         {
             Calls.Add("me");
+            CancelDuringProfile?.Cancel();
+            if (cancellationToken.IsCancellationRequested)
+            {
+                return Task.FromCanceled<UserProfile>(cancellationToken);
+            }
+
             return FailProfile
-                ? Task.FromException<UserProfile>(new AuthException(AuthFailure.ServiceUnavailable))
+                ? Task.FromException<UserProfile>(new AuthException(AuthFailure.UnexpectedResponse))
                 : Task.FromResult(DemoUser);
         }
 
         /// <summary>Records a logout request, checks its refresh token, and applies the configured revocation outcome.</summary>
         public Task LogoutAsync(AuthTokens tokens, CancellationToken cancellationToken)
         {
-            Calls.Add("logout");
+            cancellationToken.ThrowIfCancellationRequested();
+            Assert.Equal("access", tokens.AccessToken);
             Assert.Equal("refresh", tokens.RefreshToken);
+            Calls.Add("logout");
             return FailLogout
                 ? Task.FromException(new AuthException(AuthFailure.ServiceUnavailable))
                 : Task.CompletedTask;
