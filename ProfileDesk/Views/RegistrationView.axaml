@@ -40,6 +40,7 @@
                         Text="{Binding Preferences.Text.Email}" />
                     <TextBox
                         AutomationProperties.Name="{Binding Preferences.Text.Email}"
+                        MaxLength="{Binding EmailLengthLimit}"
                         Text="{Binding Email}" />
                 </StackPanel>
                 <StackPanel Spacing="5">
